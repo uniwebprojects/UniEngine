@@ -1,0 +1,20 @@
+{
+    "name": "uniwebdigital/uniengine",
+    "description": "UniEngine CMS - Progressive and Modern Content Management System",
+    "autoload": {
+        "psr-4": {
+            "Uniengine\\": "."
+        },
+		"files": [
+			"system/helpers/general.php"
+		]
+    },
+    "authors": [
+        {
+            "name": "JavidRustamli"
+        }
+    ],
+    "require": {
+        "jenssegers/blade": "^2.0"
+    }
+}
