@@ -10,8 +10,8 @@ class ContactController extends Controller
 {
     public function index()
     {
-        $language = $this->load->language('en/contact');
-        $content = $this->load->view('contact', compact('language'));
+        $language = $this->load->language("en.contact");
+        $content = $this->load->view('contact');
         $this->response->setOutput($content);
         return $this->response->output();
     }
@@ -20,7 +20,8 @@ class ContactController extends Controller
     {
         if($this->request->post('message'))
         {
-            $this->session->setFlash('success', $this->request->post('message'));
+            $language = $this->load->language("en.contact");
+            $this->session->setFlash('success', $language['contact_success']);
             return $this->response->redirect('/contact');
         }
     }

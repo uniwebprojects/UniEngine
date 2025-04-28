@@ -8,7 +8,7 @@ class Language
 
     public static function load(string $filename): array
     {
-        $file = ROOT_DIR . '/app/language/' . $filename . '.php';
+        $file = ROOT_DIR . '/app/language/' . str_replace('.', '/', $filename) . '.php';
 
         if (is_file($file)) {
             self::$data = array_merge(self::$data, require_once($file));

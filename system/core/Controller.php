@@ -13,7 +13,7 @@ abstract class Controller
 
     public function __get(string $key)
     {
-        return $this->registry->get($key);
+        return $this->registry->$key;
     }
 
     public function __set(string $key, object $value): void

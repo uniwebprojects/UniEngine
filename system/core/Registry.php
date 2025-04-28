@@ -26,13 +26,13 @@ class Registry
         $this->data[$key] = $value;
     }
 
-    public function get(string $key): mixed
-    {
-        return $this->data[$key] ?? null;
-    }
-
     public function has(string $key): bool
     {
         return isset($this->data[$key]);
+    }
+
+    public function __get(string $key)
+    {
+        return $this->data[$key] ?? null;
     }
 }

@@ -6,4 +6,5 @@ return [
 	'contact_email' => 'Email Address',
 	'contact_message' => 'Your Message',
 	'contact_send' => 'Send Message',
+	'contact_success' => 'Your message was send successfully!',
 ];

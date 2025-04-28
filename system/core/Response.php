@@ -9,6 +9,24 @@ class Response
     protected string $content = '';
     protected int $compressionLevel = 0;
 
+    public function __construct()
+    {
+        $this->setHeader('Access-Control-Allow-Origin', '*');
+        $this->setHeader('Access-Control-Allow-Credentials', 'true');
+        $this->setHeader('Access-Control-Max-Age', '1000');
+        $this->setHeader('Access-Control-Allow-Headers', 'X-Requested-With, Content-Type, Origin, Cache-Control, Pragma, Authorization, Accept, Accept-Encoding');
+        $this->setHeader('Access-Control-Allow-Methods', 'PUT, POST, GET, OPTIONS, DELETE');
+
+        // Dynamic content
+        // $this->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        // $this->setHeader('Pragma', 'no-cache');
+        // $this->setHeader('Expires', '0');
+
+        // Static content
+        $this->setHeader('Cache-Control', 'public, max-age=3600');
+        $this->setHeader('Expires', gmdate('D, d M Y H:i:s', time() + 3600) . ' GMT');
+    }
+
     public function setStatusCode(int $status): self
     {
         $this->statusCode = $status;

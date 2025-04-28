@@ -27,7 +27,7 @@ $registry->set('response', new Response());
 $registry->set('session', new Session());
 $registry->set('language', new Language());
 
-$route = new Route($registry, $registry->get('request'));
+$route = new Route($registry, $registry->request);
 
 $registry->set('route', $route);
 

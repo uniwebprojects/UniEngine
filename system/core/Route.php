@@ -12,6 +12,7 @@ class Route
     protected array $regexPatterns = [
         '{id}' => '([0-9]+)',
         '{all}' => '([^.]+)/?',
+        '{lang}' => '([a-z]{2})',
     ];
 
     public function __construct(Registry $registry, Request $request)
@@ -119,8 +120,9 @@ class Route
         return false;
     }
 
-    private function errorPage()
+    private function errorPage(int $code = 404)
     {
-        return '404 - Page Not Found';
+        $this->registry->response->setStatusCode($code);
+        return View::render('errors.404');
     }
 }
