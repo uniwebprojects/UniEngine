@@ -3,5 +3,5 @@
 @section('title', $data->title ?? 'Ana sehife')
 
 @section('body')
-	hello
+	{{ $data->name ?? 'not found user' }}
 @endsection

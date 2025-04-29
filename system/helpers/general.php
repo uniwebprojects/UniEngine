@@ -35,3 +35,11 @@ if (!function_exists('route')) {
         return $route->url($name, $params);
     }
 }
+
+if (!function_exists('view')) {
+    function view(string $name, array $params = []): string
+    {
+        $registry = Registry::getInstance();
+        return $registry->load->view($name, $params);
+    }
+}

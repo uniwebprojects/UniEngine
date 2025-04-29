@@ -2,23 +2,17 @@
 
 namespace Uniengine\system\core;
 
+use Uniengine\system\core\Traits\Singleton;
+
 class Registry
 {
-    private static $instance;
+    use Singleton;
+    
     private array $data = [];
 
     public function __construct()
     {
         self::$instance = $this;
-    }
-
-    public static function getInstance(): Registry
-    {
-        if (self::$instance === null) {
-            self::$instance = new self();
-        }
-
-        return self::$instance;
     }
 
     public function set(string $key, mixed $value): void

@@ -5,9 +5,13 @@ namespace Uniengine\system\core;
 class Route
 {
     protected array $routes = [];
-    protected array $validMethods = ['get','post','put','delete','patch'];
+    protected array $validMethods = ['get','post','put','patch','options','delete'];
+    protected string $prefix = '';
+    protected array $prefixStack = [];
+    protected ?\Closure $fallback = null;
     protected Request $request;
     protected Registry $registry;
+
 
     protected array $regexPatterns = [
         '{id}' => '([0-9]+)',
@@ -15,22 +19,13 @@ class Route
         '{lang}' => '([a-z]{2})',
     ];
 
+
     public function __construct(Registry $registry, Request $request)
     {
         $this->registry = $registry;
         $this->request = $request;
     }
 
-
-    public function __call(string $method, array $args)
-    {
-        $path = '/' . rtrim(ltrim($args[0], '/'), '/');
-        $callback = $args[1];
-        if (in_array($method, $this->validMethods)) {
-            $this->routes[$method][$path]['callback'] = $callback;
-        }
-        return $this;
-    }
 
     public function resolve()
     {
@@ -42,8 +37,13 @@ class Route
             return call_user_func($callback);
         }
 
+        if ($this->fallback) {
+            return call_user_func($this->fallback);
+        }
+
         return $this->errorPage();
     }
+
 
     private function matchRoute($method, $path)
     {
@@ -51,6 +51,7 @@ class Route
             $regexPattern = $this->generateRegex($route);
 
             if (preg_match($regexPattern, $path, $matches)) {
+
                 return function () use ($callback, $matches) {
                     $cb = $callback['callback'];
                     $params = array_slice($matches, 1);
@@ -71,6 +72,7 @@ class Route
         return null;
     }
 
+
     private function generateRegex($route)
     {
         $regexPath = $route;
@@ -82,11 +84,13 @@ class Route
         return "#^" . $regexPath . "$#";
     }
 
+
     public function where($key, $pattern)
     {
         $this->regexPatterns["{{$key}}"] = "($pattern)";
         return $this;
     }
+
 
     public function name(string $name)
     {
@@ -96,6 +100,7 @@ class Route
         $this->routes[$method][$route]['name'] = $name;
         return $this;
     }
+
 
     public function url(string $name, array $params = [])
     {
@@ -107,6 +112,23 @@ class Route
 
         return BASE_URL . str_replace(array_map(fn($key) => "{{$key}}", array_keys($params)), array_values($params), $route);
     }
+
+
+    public function prefix(string $prefix)
+    {
+        $this->prefixStack[] = $this->prefix;
+        $this->prefix .= trim($prefix, '/') . '/';
+        return $this;
+    }
+
+
+    public function group(callable $callback)
+    {
+        $callback($this);
+        $this->prefix = array_pop($this->prefixStack) ?? '';
+        return $this;
+    }
+
 
     public function has(string $name): bool
     {
@@ -120,9 +142,34 @@ class Route
         return false;
     }
 
+
+    public function fallback(\Closure $callback)
+    {
+        $this->fallback = $callback;
+        return $this;
+    }
+
+
     private function errorPage(int $code = 404)
     {
         $this->registry->response->setStatusCode($code);
         return View::render('errors.404');
+    }
+
+
+    public function __call(string $method, array $args)
+    {
+        $path = trim($args[0], '/');
+        if ($this->prefix) {
+            $path = trim($this->prefix, '/') . '/' . $path;
+        }
+        $path = '/' . trim($path, '/');
+
+        $callback = $args[1];
+
+        if (in_array($method, $this->validMethods)) {
+            $this->routes[$method][$path]['callback'] = $callback;
+        }
+        return $this;
     }
 }

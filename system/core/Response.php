@@ -12,10 +12,10 @@ class Response
     public function __construct()
     {
         $this->setHeader('Access-Control-Allow-Origin', '*');
-        $this->setHeader('Access-Control-Allow-Credentials', 'true');
+        // $this->setHeader('Access-Control-Allow-Credentials', 'true');
         $this->setHeader('Access-Control-Max-Age', '1000');
         $this->setHeader('Access-Control-Allow-Headers', 'X-Requested-With, Content-Type, Origin, Cache-Control, Pragma, Authorization, Accept, Accept-Encoding');
-        $this->setHeader('Access-Control-Allow-Methods', 'PUT, POST, GET, OPTIONS, DELETE');
+        $this->setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, OPTIONS, DELETE');
 
         // Dynamic content
         // $this->setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
