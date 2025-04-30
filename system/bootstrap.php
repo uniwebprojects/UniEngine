@@ -31,4 +31,4 @@ $route = new Route($registry, $registry->request);
 
 $registry->set('route', $route);
 
-echo Profiler::end();
+Profiler::end();

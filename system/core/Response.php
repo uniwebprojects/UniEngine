@@ -103,7 +103,11 @@ class Response
     public function redirect(string $url, int $status = 302): void
     {
         $this->setStatusCode($status);
-        header("Location: " . BASE_URL . $url, true, $status);
+        if (filter_var($url, FILTER_VALIDATE_URL)) {
+            header("Location: " . $url, true, $status);
+        } else {
+            header("Location: " . BASE_URL . $url, true, $status);
+        }
         exit;
     }
 
