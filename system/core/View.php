@@ -14,6 +14,7 @@ use Illuminate\View\Compilers\BladeCompiler;
 class View
 {
     protected static ?Factory $factory = null;
+    protected static ?BladeCompiler $compiler = null;
 
     public static function init(string $viewsPath, string $cachePath, string $extension = 'tpl'): void
     {
@@ -21,15 +22,10 @@ class View
             $filesystem = new Filesystem;
             $eventDispatcher = new Dispatcher(new Container);
 
-            $bladeCompiler = new BladeCompiler($filesystem, $cachePath);
-
-            $bladeCompiler->directive('csrf', function () {
-                return '<input type="hidden" name="csrf_token" value="' . bin2hex(random_bytes(32)) . '">';
-            });
-
+            self::$compiler = new BladeCompiler($filesystem, $cachePath);
 
             $resolver = new EngineResolver;
-            $resolver->register('blade', fn () => new CompilerEngine($bladeCompiler));
+            $resolver->register('blade', fn () => new CompilerEngine(self::$compiler));
 
             $finder = new FileViewFinder($filesystem, [$viewsPath]);
             $finder->addExtension($extension);
@@ -47,5 +43,10 @@ class View
     public static function getFactory(): Factory
     {
         return self::$factory;
+    }
+
+    public static function addDirective(string $name, \Closure $callback): void
+    {
+        self::$compiler->directive($name, $callback);
     }
 }

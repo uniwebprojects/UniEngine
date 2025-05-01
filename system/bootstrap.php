@@ -3,6 +3,7 @@
 require ROOT_DIR . '/vendor/autoload.php';
 
 use Uniengine\system\core\Profiler;
+use Uniengine\system\core\Provider;
 use Uniengine\system\core\Registry;
 use Uniengine\system\core\Loader;
 use Uniengine\system\core\Request;
@@ -28,7 +29,7 @@ $registry->set('session', new Session());
 $registry->set('language', new Language());
 
 $route = new Route($registry, $registry->request);
-
 $registry->set('route', $route);
 
+Provider::boot();
 Profiler::end();

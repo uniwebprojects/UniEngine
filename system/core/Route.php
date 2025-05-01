@@ -17,7 +17,7 @@ class Route
     protected array $regexPatterns = [
         '{id}' => '([0-9]+)',
         '{all}' => '([^.]+)/?',
-        '{lang}' => '(?:([a-z]{2})/)?',
+        '{lang}' => '(?:([a-z]{2})/?)?',
     ];
 
 
