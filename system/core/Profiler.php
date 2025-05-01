@@ -15,7 +15,6 @@ class Profiler
     {
         $end = microtime(true);
         $duration = number_format($end - self::$start, 6);
-        // return PHP_EOL . "<!-- Total execution time: {$duration} seconds -->";
-        echo PHP_EOL . '<div style="position:absolute;bottom:0;left:0;padding:5px 10px">Total execution time: '.$duration.' seconds</div>';
+        echo PHP_EOL . "<!-- Total execution time: {$duration} seconds -->";
     }
 }

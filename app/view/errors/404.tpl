@@ -1,7 +1,5 @@
-@extends('layout')
+@extends('layouts.layout')
 
-@section('title', '404 not found')
-
-@section('body')
+@section('main')
 	<center><h2>This page not found!</h2></center>
 @endsection

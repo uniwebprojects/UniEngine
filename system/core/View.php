@@ -23,6 +23,11 @@ class View
 
             $bladeCompiler = new BladeCompiler($filesystem, $cachePath);
 
+            $bladeCompiler->directive('csrf', function () {
+                return '<input type="hidden" name="csrf_token" value="' . bin2hex(random_bytes(32)) . '">';
+            });
+
+
             $resolver = new EngineResolver;
             $resolver->register('blade', fn () => new CompilerEngine($bladeCompiler));
 

@@ -1,8 +1,6 @@
-@extends('layout')
+@extends('layouts.layout')
 
-@section('title', $data->title ?? 'Ana sehife')
-
-@section('body')
+@section('main')
   <style>
     body {
       background-color: #f8f9fa;
@@ -30,6 +28,7 @@
     				<div class="alert bg-success text-light">{{ session()->getFlash('success') }}</div>
     			@endif
           <form id="contactForm" method="POST" action="{{ route('contact.send') }}">
+            @csrf
             <div class="mb-3">
               <label for="name" class="form-label">{{ lang('contact_full_name') }}</label>
               <input type="text" class="form-control" id="name" name="name" required>
@@ -52,8 +51,5 @@
       </div>
     </div>
   </div>
-
-  <!-- Bootstrap JS + Popper -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 @endsection

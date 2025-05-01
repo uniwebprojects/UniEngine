@@ -11,12 +11,13 @@ class Route
     protected ?\Closure $fallback = null;
     protected Request $request;
     protected Registry $registry;
+    protected string $lastMethod = '';
 
 
     protected array $regexPatterns = [
         '{id}' => '([0-9]+)',
         '{all}' => '([^.]+)/?',
-        '{lang}' => '([a-z]{2})',
+        '{lang}' => '(?:([a-z]{2})/)?',
     ];
 
 
@@ -94,21 +95,25 @@ class Route
 
     public function name(string $name)
     {
-        $method = $this->request->getMethod();
-
-        $route = array_key_last($this->routes[$method]);
-        $this->routes[$method][$route]['name'] = $name;
+        $route = array_key_last($this->routes[$this->lastMethod]);
+        $this->routes[$this->lastMethod][$route]['name'] = $name;
         return $this;
     }
 
 
     public function url(string $name, array $params = [])
     {
-        $method = $this->request->getMethod();
+        $route = null;
 
-        $route = array_key_first(array_filter($this->routes[$method], function ($route) use ($name) {
-            return isset($route['name']) ? $route['name'] === $name : null;
-        }));
+        foreach ($this->routes as $routeMethods) {
+            $route = array_key_first(array_filter($routeMethods, function ($route) use ($name) {
+                return isset($route['name']) ? $route['name'] === $name : null;
+            }));
+
+            if ($route) {
+                break;
+            }
+        }
 
         return BASE_URL . str_replace(array_map(fn($key) => "{{$key}}", array_keys($params)), array_values($params), $route);
     }
@@ -169,6 +174,7 @@ class Route
 
         if (in_array($method, $this->validMethods)) {
             $this->routes[$method][$path]['callback'] = $callback;
+            $this->lastMethod = $method;
         }
         return $this;
     }
