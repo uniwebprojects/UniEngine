@@ -17,7 +17,7 @@ class Route
     protected array $regexPatterns = [
         '{id}' => '([0-9]+)',
         '{all}' => '([^.]+)/?',
-        '{lang}' => '(?:([a-z]{2})/?)?',
+        '{lang}' => '?(?:([a-z]{2}))?',
     ];
 
 
@@ -50,7 +50,6 @@ class Route
     {
         foreach ($this->routes[$method] as $route => $callback) {
             $regexPattern = $this->generateRegex($route);
-
             if (preg_match($regexPattern, $path, $matches)) {
 
                 return function () use ($callback, $matches) {
@@ -100,7 +99,6 @@ class Route
         return $this;
     }
 
-
     public function url(string $name, array $params = [])
     {
         $route = null;
@@ -115,7 +113,12 @@ class Route
             }
         }
 
-        return BASE_URL . str_replace(array_map(fn($key) => "{{$key}}", array_keys($params)), array_values($params), $route);
+        $route = str_replace(array_map(fn($key) => "{{$key}}", array_keys($params)), array_values($params), $route);
+
+        $route = preg_replace('/\{[a-zA-Z0-9\-\_]+\}/', '', $route);
+        $route = preg_replace('/\/+/', '/', $route);
+
+        return BASE_URL . $route;
     }
 
 

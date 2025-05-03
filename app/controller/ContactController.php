@@ -10,8 +10,12 @@ class ContactController extends Controller
 {
     public function index()
     {
+        $data = new \StdClass;
         $language = $this->load->language("en.contact");
-        $content = $this->load->view('contact');
+
+        $data->title = $language['contact_heading'];
+
+        $content = $this->load->view('contact', ['data' => $data]);
         $this->response->setOutput($content);
         return $this->response->output();
     }

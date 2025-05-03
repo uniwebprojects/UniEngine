@@ -8,8 +8,10 @@ use Uniengine\system\core\Controller;
 
 class HomeController extends Controller
 {
-    public function index(string $name = null)
+    public function index(string $lang = null)
     {
-        return view('main');
+        $data = new \StdClass;
+        $data->lang = $lang;
+        return $this->load->view('main', ['data' => $data]);
     }
 }

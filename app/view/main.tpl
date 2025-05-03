@@ -5,6 +5,7 @@
     <div class="container mt-5">
         <div class="row">
             <div class="col-md-8">
+                {{ $data->lang ?? 'dil yok' }}
                 <h1>Hoşgeldiniz!</h1>
                 <p>Bu, basit bir Bootstrap şablonu ile oluşturulmuş bir sayfadır. Burada metinler, başlıklar ve içerikler gibi temel öğeleri görebilirsiniz. Bootstrap'in sunduğu grid yapısı ile kolayca düzenlemeler yapabilirsiniz.</p>
                 <p>Yukarıdaki menüden sayfalara geçiş yapabilirsiniz. Bu şablonun üzerinde oynama yaparak kendi projelerinizi oluşturabilirsiniz.</p>
