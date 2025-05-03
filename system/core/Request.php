@@ -20,23 +20,20 @@ class Request
         $this->files = $_FILES ?? [];
     }
 
-    // public static function getInstance(): Request
-    // {
-    //     if (self::$instance === null) {
-    //         self::$instance = new self();
-    //     }
-
-    //     return self::$instance;
-    // }
-
-    public function get(string $key, $default = null): mixed
+    public function get(string $key = null, $default = null): mixed
     {
-        return $this->get[$key] ?? $default;
+        if ($key) {
+            return $this->get[$key] ?? $default;
+        }
+        return $this->get;
     }
 
-    public function post(string $key, $default = null): mixed
+    public function post(string $key = null, $default = null): mixed
     {
-        return $this->post[$key] ?? $default;
+        if ($key) {
+            return $this->post[$key] ?? $default;
+        }
+        return $this->post;
     }
 
     public function server(string $key, $default = null): mixed
@@ -94,5 +91,11 @@ class Request
         }
         
         return $this->queries;
+    }
+
+    public function validate(array $data, array $rules, array $messages = [])
+    {
+        $validator = Validator::getInstance();
+        return $validator->validate($data, $rules, $messages);
     }
 }

@@ -22,11 +22,24 @@ class ContactController extends Controller
 
     public function send()
     {
-        if($this->request->post('message'))
-        {
-            $language = $this->load->language("en.contact");
-            $this->session->setFlash('success', $language['contact_success']);
+        $post = $this->request->post();
+
+        $validator = $this->request->validate($post, [
+            'name'    => 'required|min:3|max:10',
+            'email'   => 'required|email',
+            'message' => 'required|min:10'
+        ], [
+            'email.email'   => 'E-poçt formatı səhvdir!',
+            'message.min'   => 'Mesaj minimum :min simvol olmalıdır!'
+        ]);
+
+        if ($validator->fails()) {
+            $this->session->setFlash('errors', $validator->errors());
             return $this->response->redirect('/contact');
         }
+
+        $language = $this->load->language("en.contact");
+        $this->session->setFlash('success', $language['contact_success']);
+        return $this->response->redirect('/contact');
     }
 }

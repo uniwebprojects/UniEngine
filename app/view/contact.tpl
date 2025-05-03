@@ -29,6 +29,14 @@
     			@if(session('success'))
     				<div class="alert bg-success text-light">{{ session()->getFlash('success') }}</div>
     			@endif
+
+          @if(session('errors'))
+              @foreach(session()->getFlash('errors') as $field => $messages)
+                  @foreach($messages as $message)
+                      <div class="alert bg-danger text-light">{{ $message }}</div>
+                  @endforeach
+              @endforeach
+          @endif
           <form id="contactForm" method="POST" action="{{ route('contact.send') }}">
             @csrf
             <div class="mb-3">
@@ -38,7 +46,7 @@
 
             <div class="mb-3">
               <label for="email" class="form-label">{{ lang('contact_email') }}</label>
-              <input type="email" class="form-control" id="email" name="email" required>
+              <input type="text" class="form-control" id="email" name="email" required>
             </div>
 
             <div class="mb-3">
