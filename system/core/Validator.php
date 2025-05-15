@@ -18,7 +18,6 @@ class Validator
         $this->data = $data;
         $this->rules = $rules;
         $this->messages = $messages;
-        $this->errors = [];
 
         foreach ($this->rules as $field => $ruleset) {
             $value = $this->data[$field] ?? null;
@@ -59,18 +58,27 @@ class Validator
     }
 
 
+    // protected function replacePlaceholders(string $message, array $params): string
+    // {
+    //     $replacements = [
+    //         ':min' => $params[0] ?? '',
+    //         ':max' => $params[0] ?? '',
+    //         ':value' => $params[0] ?? '',
+    //     ];
+
+    //     foreach ($replacements as $placeholder => $replacement) {
+    //         $message = str_replace($placeholder, $replacement, $message);
+    //     }
+
+    //     return $message;
+    // }
+
+
     protected function replacePlaceholders(string $message, array $params): string
     {
-        $replacements = [
-            ':min' => $params[0] ?? '',
-            ':max' => $params[0] ?? '',
-            ':value' => $params[0] ?? '',
-        ];
-
-        foreach ($replacements as $placeholder => $replacement) {
-            $message = str_replace($placeholder, $replacement, $message);
+        foreach ($params as $index => $param) {
+            $message = str_replace(":param{$index}", $param, $message);
         }
-
         return $message;
     }
 

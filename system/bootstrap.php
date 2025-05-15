@@ -2,18 +2,18 @@
 
 require ROOT_DIR . '/vendor/autoload.php';
 
-use Uniengine\system\core\Profiler;
-use Uniengine\system\core\Provider;
-use Uniengine\system\core\Registry;
-use Uniengine\system\core\Loader;
-use Uniengine\system\core\Request;
-use Uniengine\system\core\Response;
-use Uniengine\system\core\Route;
-use Uniengine\system\core\View;
-use Uniengine\system\core\Session;
-use Uniengine\system\core\Language;
+use Uniengine\system\core\ {
+    Provider,
+    Registry,
+    Loader,
+    Request,
+    Response,
+    Route,
+    View,
+    Session,
+    Language
+};
 
-Profiler::start();
 
 View::init(
     ROOT_DIR . '/app/view',
@@ -21,7 +21,7 @@ View::init(
     'tpl'
 );
 
-$registry = new Registry();
+$registry = Registry::getInstance();
 $registry->set('load', new Loader($registry));
 $registry->set('request', new Request());
 $registry->set('response', new Response());
@@ -32,4 +32,5 @@ $route = new Route($registry, $registry->request);
 $registry->set('route', $route);
 
 Provider::boot();
-Profiler::end();
+
+echo PHP_EOL . '<!-- Total execution time: ' . number_format(microtime(true) - CMS_START, 6) . ' seconds -->';

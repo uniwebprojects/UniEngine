@@ -1,5 +1,7 @@
 <?php
 
+define('CMS_START', microtime(true));
+
 require_once __DIR__  . '/system/config/config.php';
 require_once ROOT_DIR . '/system/errorhandler.php';
 require_once ROOT_DIR . '/system/bootstrap.php';

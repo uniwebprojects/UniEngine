@@ -10,11 +10,6 @@ class Registry
     
     private array $data = [];
 
-    public function __construct()
-    {
-        self::$instance = $this;
-    }
-
     public function set(string $key, mixed $value): void
     {
         $this->data[$key] = $value;

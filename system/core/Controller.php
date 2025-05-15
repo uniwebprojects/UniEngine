@@ -11,12 +11,12 @@ abstract class Controller
         $this->registry = $registry;
     }
 
-    public function __get(string $key)
+    public function __get(string $key): mixed
     {
         return $this->registry->$key;
     }
 
-    public function __set(string $key, object $value): void
+    public function __set(string $key, mixed $value): void
     {
         $this->registry->set($key, $value);
     }

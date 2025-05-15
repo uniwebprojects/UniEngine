@@ -64,6 +64,10 @@
           margin-bottom: 10px;
           text-align: center;
       }
+
+      .alert {
+        border-radius: 0 0 5px 5px;
+      }
   </style>
 
 
@@ -87,7 +91,7 @@
           <form method="post">
               <div class="form-group">
                   <label for="username">Kullanıcı Adı</label>
-                  <input type="text" name="username" id="username" required>
+                  <input type="text" name="username" id="username">
                   @if(isset($errors['username'][0]))
                     <div class="alert bg-danger text-light">{{ $errors['username'][0] }}</div>
                   @endif
@@ -95,7 +99,7 @@
 
               <div class="form-group">
                   <label for="email">E-posta</label>
-                  <input type="email" name="email" id="email" required>
+                  <input type="email" name="email" id="email">
                   @if(isset($errors['email'][0]))
                     <div class="alert bg-danger text-light">{{ $errors['email'][0] }}</div>
                   @endif
@@ -103,7 +107,7 @@
 
               <div class="form-group">
                   <label for="password">Şifre</label>
-                  <input type="password" name="password" id="password" required>
+                  <input type="password" name="password" id="password">
                   @if(isset($errors['password'][0]))
                     <div class="alert bg-danger text-light">{{ $errors['password'][0] }}</div>
                   @endif
@@ -111,7 +115,7 @@
 
               <div class="form-group">
                   <label for="password2">Şifre Tekrar</label>
-                  <input type="password" name="password2" id="password2" required>
+                  <input type="password" name="password2" id="password2">
                   @if(isset($errors['password2'][0]))
                     <div class="alert bg-danger text-light">{{ $errors['password2'][0] }}</div>
                   @endif

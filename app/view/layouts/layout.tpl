@@ -20,16 +20,16 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Ana Sayfa</a>
+                        <a class="nav-link active" aria-current="page" href="{{ route('main') }}">Ana Sayfa</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Hakkında</a>
+                        <a class="nav-link" href="{{ route('about') }}">Hakkında</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Hizmetler</a>
+                        <a class="nav-link" href="{{ route('register.index') }}">Kayıt Ol</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">İletişim</a>
+                        <a class="nav-link" href="{{ route('contact.index') }}">İletişim</a>
                     </li>
                 </ul>
             </div>
