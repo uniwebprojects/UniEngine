@@ -12,12 +12,14 @@ class Validator
     protected array $rules = [];
     protected array $errors = [];
     protected array $messages = [];
+    protected array $attributes = [];
 
-    public function validate(array $data, array $rules, array $messages = [])
+    public function validate(array $data, array $rules, array $messages = [], array $attributes = [])
     {
         $this->data = $data;
         $this->rules = $rules;
         $this->messages = $messages;
+        $this->attributes = $attributes;
 
         foreach ($this->rules as $field => $ruleset) {
             $value = $this->data[$field] ?? null;
@@ -54,38 +56,48 @@ class Validator
     {
         $key = "$field.$rule";
         $message = $this->messages[$key] ?? $this->defaultMessage($field, $rule, $params);
-        $this->errors[$field][] = $this->replacePlaceholders($message, $params);
+        $this->errors[$field][] = $this->replacePlaceholders($message, $field, $rule, $params);
     }
 
 
-    protected function replacePlaceholders(string $message, array $params): string
+    protected function replacePlaceholders(string $message, string $field, string $rule, array $params): string
     {
-        $replacements = [
-            ':min' => $params[0] ?? '',
-            ':max' => $params[0] ?? '',
-            ':value' => $params[0] ?? '',
+        $attribute = $this->attributes[$field] ?? ucfirst($field);
+        $message = str_replace(':attribute', $attribute, $message);
+
+        $paramNamesMap = [
+            'min'       => ['min'],
+            'max'       => ['max'],
+            'between'   => ['min', 'max'],
+            'same'      => ['other'],
+            'regex'     => ['pattern'],
+            'confirmed' => [],
         ];
 
-        foreach ($replacements as $placeholder => $replacement) {
-            $message = str_replace($placeholder, $replacement, $message);
+        $paramNames = $paramNamesMap[$rule] ?? [];
+
+        foreach ($paramNames as $index => $paramName) {
+            if (isset($params[$index])) {
+                $message = str_replace(":$paramName", $params[$index], $message);
+            }
         }
 
         return $message;
     }
-    
+
 
     protected function defaultMessage(string $field, string $rule, array $params): string
     {
-        $field = ucfirst($field);
         return match ($rule) {
-            'required'   => "$field sahəsi tələb olunur!",
-            'email'      => "$field düzgün e-poçt olmalıdır!",
-            'min'        => "$field minimum {$params[0]} simvol olmalıdır!",
-            'max'        => "$field maksimum {$params[0]} simvol ola bilər!",
-            'confirmed'  => "$field təsdiqi uyğun gəlmir!",
-            'same'       => "$field ilə {$params[0]} eyni olmalıdır!",
-            'regex'      => "$field formatı düzgün deyil!",
-            default      => "$field üçün doğrulama xətası!",
+            'required'   => ':attribute sahəsi tələb olunur!',
+            'email'      => ':attribute düzgün e-poçt olmalıdır!',
+            'min'        => ':attribute minimum :min simvol olmalıdır!',
+            'max'        => ':attribute maksimum :max simvol ola bilər!',
+            'between'    => ':attribute :min ilə :max arasında olmalıdır!',
+            'confirmed'  => ':attribute təsdiqi uyğun gəlmir!',
+            'same'       => ':attribute ilə :other eyni olmalıdır!',
+            'regex'      => ':attribute formatı düzgün deyil!',
+            default      => ':attribute üçün doğrulama xətası!',
         };
     }
 
@@ -107,45 +119,39 @@ class Validator
         return !is_null($value) && trim($value) !== '';
     }
 
-
     protected function validateEmail($field, $value, $params): bool
     {
         return filter_var($value, FILTER_VALIDATE_EMAIL) !== false;
     }
-
 
     protected function validateMin($field, $value, $params): bool
     {
         return strlen($value) >= (int) $params[0];
     }
 
-
     protected function validateMax($field, $value, $params): bool
     {
         return strlen($value) <= (int) $params[0];
     }
-
 
     protected function validateConfirmed($field, $value, $params): bool
     {
         return $value === ($this->data[$field . '_confirmation'] ?? null);
     }
 
-
     protected function validateSame($field, $value, $params): bool
     {
         return $value === ($this->data[$params[0]] ?? null);
     }
-
 
     protected function validateRegex($field, $value, $params): bool
     {
         return preg_match($params[0], $value) === 1;
     }
 
-
-    protected function validateNullable($field, $value, $params): bool
+    protected function validateBetween($field, $value, $params): bool
     {
-        return true;
+        $length = strlen($value);
+        return $length >= (int)$params[0] && $length <= (int)$params[1];
     }
 }

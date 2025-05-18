@@ -41,17 +41,17 @@
             @csrf
             <div class="mb-3">
               <label for="name" class="form-label">{{ lang('contact_full_name') }}</label>
-              <input type="text" class="form-control" id="name" name="name" required>
+              <input type="text" class="form-control" id="name" name="name">
             </div>
 
             <div class="mb-3">
               <label for="email" class="form-label">{{ lang('contact_email') }}</label>
-              <input type="text" class="form-control" id="email" name="email" required>
+              <input type="text" class="form-control" id="email" name="email">
             </div>
 
             <div class="mb-3">
               <label for="message" class="form-label">{{ lang('contact_message') }}</label>
-              <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+              <textarea class="form-control" id="message" name="message" rows="5"></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" name="send">{{ lang('contact_send') }}</button>

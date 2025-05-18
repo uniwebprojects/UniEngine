@@ -38,20 +38,20 @@
               <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
           <?php endif; ?>
           <form id="contactForm" method="POST" action="<?php echo e(route('contact.send')); ?>">
-            <input type="hidden" name="csrf_token" value="6c7cd48ad3071ba556506fc648fe3e171402bcad98b201b9713a044aca7ac970">
+            <input type="hidden" name="csrf_token" value="c999f5be83c183212eded1e0d3101b8ec3f02827f474531bcb1b76df8a981932">
             <div class="mb-3">
               <label for="name" class="form-label"><?php echo e(lang('contact_full_name')); ?></label>
-              <input type="text" class="form-control" id="name" name="name" required>
+              <input type="text" class="form-control" id="name" name="name">
             </div>
 
             <div class="mb-3">
               <label for="email" class="form-label"><?php echo e(lang('contact_email')); ?></label>
-              <input type="text" class="form-control" id="email" name="email" required>
+              <input type="text" class="form-control" id="email" name="email">
             </div>
 
             <div class="mb-3">
               <label for="message" class="form-label"><?php echo e(lang('contact_message')); ?></label>
-              <textarea class="form-control" id="message" name="message" rows="5" required></textarea>
+              <textarea class="form-control" id="message" name="message" rows="5"></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" name="send"><?php echo e(lang('contact_send')); ?></button>

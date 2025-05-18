@@ -93,9 +93,9 @@ class Request
         return $this->queries;
     }
 
-    public function validate(array $data, array $rules, array $messages = [])
+    public function validate(array $data, array $rules, array $messages = [], array $attributes = [])
     {
         $validator = Validator::getInstance();
-        return $validator->validate($data, $rules, $messages);
+        return $validator->validate($data, $rules, $messages, $attributes);
     }
 }

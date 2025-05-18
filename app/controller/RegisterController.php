@@ -20,13 +20,13 @@ class RegisterController extends Controller
     	$post = $this->request->post();
 
     	$validate = $this->request->validate($post, [
-    		'username'    => 'required|min:3|max:50',
-    		'email'       => 'required|email|min:10|max:80',
+    		'username'    => 'required|between:3,50',
+    		'email'       => 'required|email|between:10,80',
     		'password'    => 'required|min:8',
     		'password2'   => 'required|same:password'
-    	], [
-    		'password2.same'  =>   'Şifrə təkrarı şifrə ilə eyni olmalıdır!'
     	]);
+
+        // exit;
 
         if ($validate->fails()) {
             $this->session->setFlash('errors', $validate->errors());

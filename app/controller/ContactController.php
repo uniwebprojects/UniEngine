@@ -28,9 +28,6 @@ class ContactController extends Controller
             'name'    => 'required|min:3|max:30',
             'email'   => 'required|email|max:80',
             'message' => 'required|min:10'
-        ], [
-            'email.email'   => 'E-poçt formatı səhvdir!',
-            'message.min'   => 'Mesaj minimum :min simvol olmalıdır!'
         ]);
 
         if ($validator->fails()) {
