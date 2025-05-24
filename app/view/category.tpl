@@ -1,5 +1,5 @@
-@extends('layouts.layout')
+{% extends 'layouts/layout.tpl' %}
 
-@section('main')
-	{{ $data->lang ?? 'dil yok' }}
-@endsection
+{% block main %}
+	{{ data.lang ?? 'dil yok' }}
+{% endblock %}

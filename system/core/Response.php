@@ -71,7 +71,7 @@ class Response
                str_contains($_SERVER['HTTP_ACCEPT_ENCODING'], 'gzip');
     }
 
-    public function output(): void
+    public function output()
     {
         if (!headers_sent()) {
             http_response_code($this->statusCode);
@@ -102,12 +102,10 @@ class Response
         }
 
         if ($this->shouldCompress()) {
-            echo gzencode($this->content, $this->compressionLevel);
+            return gzencode($this->content, $this->compressionLevel);
         } else {
-            echo $this->content;
+            return $this->content;
         }
-
-        exit;
     }
 
     public function redirect(string $url, int $status = 302): void

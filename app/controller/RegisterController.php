@@ -10,9 +10,8 @@ class RegisterController extends Controller
 {
     public function index()
     {
-        $data = new \StdClass;
-        $data->title = 'Register';
-        return $this->load->view('register', ['data' => $data]);
+        $this->data->title = 'Register';
+        return $this->load->view('register', ['data' => $this->data]);
     }
 
     public function register()
@@ -25,8 +24,6 @@ class RegisterController extends Controller
     		'password'    => 'required|min:8',
     		'password2'   => 'required|same:password'
     	]);
-
-        // exit;
 
         if ($validate->fails()) {
             $this->session->setFlash('errors', $validate->errors());

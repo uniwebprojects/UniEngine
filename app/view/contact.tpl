@@ -1,6 +1,6 @@
-@extends('layouts.layout')
+{% extends 'layouts/layout.tpl' %}
 
-@section('main')
+{% block main %}
   <style>
     body {
       background-color: #f8f9fa;
@@ -26,19 +26,21 @@
       <div class="col-md-8">
         <div class="contact-form">
           <h2 class="mb-4">{{ lang('contact_heading') }}</h2>
-    			@if(session('success'))
-    				<div class="alert bg-success text-light">{{ session()->getFlash('success') }}</div>
-    			@endif
+    			{% if session('success') %}
+    				<div class="alert bg-success text-light">{{ session.getFlash('success') }}</div>
+    			{% endif %}
 
-          @if(session('errors'))
-              @foreach(session()->getFlash('errors') as $field => $messages)
-                  @foreach($messages as $message)
-                      <div class="alert bg-danger text-light">{{ $message }}</div>
-                  @endforeach
-              @endforeach
-          @endif
+          {% set errors = session().getFlash('errors') %}
+          {% if errors %}
+              {% for field, messages in errors %}
+                  {% for message in messages %}
+                      <div class="alert bg-danger text-light">{{ message }}</div>
+                  {% endfor %}
+              {% endfor %}
+          {% endif %}
+
           <form id="contactForm" method="POST" action="{{ route('contact.send') }}">
-            @csrf
+            {{ csrf() }}
             <div class="mb-3">
               <label for="name" class="form-label">{{ lang('contact_full_name') }}</label>
               <input type="text" class="form-control" id="name" name="name">
@@ -62,4 +64,4 @@
     </div>
   </div>
 
-@endsection
+{% endblock %}

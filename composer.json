@@ -15,6 +15,6 @@
         }
     ],
     "require": {
-        "jenssegers/blade": "^2.0"
+        "twig/twig": "^3.21"
     }
 }

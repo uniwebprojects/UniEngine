@@ -2,51 +2,35 @@
 
 namespace Uniengine\system\core;
 
-use Illuminate\Filesystem\Filesystem;
-use Illuminate\Events\Dispatcher;
-use Illuminate\Container\Container;
-use Illuminate\View\FileViewFinder;
-use Illuminate\View\Engines\EngineResolver;
-use Illuminate\View\Engines\CompilerEngine;
-use Illuminate\View\Factory;
-use Illuminate\View\Compilers\BladeCompiler;
+use Twig\Loader\FilesystemLoader;
+use Twig\Environment;
+use Twig\TwigFunction;
+use Twig\Extension\DebugExtension;
 
 class View
 {
-    protected static ?Factory $factory = null;
-    protected static ?BladeCompiler $compiler = null;
+    protected static Environment $twig;
 
-    public static function init(string $viewsPath, string $cachePath, string $extension = 'tpl'): void
+    public static function init(string $templatePath, string $cachePath): void
     {
-        if (self::$factory === null) {
-            $filesystem = new Filesystem;
-            $eventDispatcher = new Dispatcher(new Container);
+        $loader = new FilesystemLoader($templatePath);
 
-            self::$compiler = new BladeCompiler($filesystem, $cachePath);
+        self::$twig = new Environment($loader, [
+            'cache' => $cachePath,
+            'debug' => true,
+            'auto_reload' => true,
+        ]);
 
-            $resolver = new EngineResolver;
-            $resolver->register('blade', fn () => new CompilerEngine(self::$compiler));
-
-            $finder = new FileViewFinder($filesystem, [$viewsPath]);
-            $finder->addExtension($extension);
-
-            self::$factory = new Factory($resolver, $finder, $eventDispatcher);
-            self::$factory->addExtension($extension, 'blade');
-        }
+        self::$twig->addExtension(new DebugExtension());
     }
 
-    public static function render(string $view, array $data = []): string
+    public static function addDirective(string $name, callable $callback, array $isSafe = []): void
     {
-        return self::$factory->make($view, $data)->render();
+        self::$twig->addFunction(new TwigFunction($name, $callback, $isSafe));
     }
 
-    public static function getFactory(): Factory
+    public static function render(string $template, array $data = []): string
     {
-        return self::$factory;
-    }
-
-    public static function addDirective(string $name, \Closure $callback): void
-    {
-        self::$compiler->directive($name, $callback);
+        return self::$twig->render($template . '.tpl', $data);
     }
 }

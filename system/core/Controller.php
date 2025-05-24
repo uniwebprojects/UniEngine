@@ -9,6 +9,7 @@ abstract class Controller
     public function __construct(Registry $registry)
     {
         $this->registry = $registry;
+        $this->data = new \StdClass;
     }
 
     public function __get(string $key): mixed

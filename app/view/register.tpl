@@ -1,6 +1,6 @@
-@extends('layouts.layout')
+{% extends 'layouts/layout.tpl' %}
 
-@section('main')
+{% block main %}
   <style>
       .register-container {
           background: #fff;
@@ -70,55 +70,49 @@
       }
   </style>
 
-
-  
-
   <div class="container mt-5">
     <div class="row justify-content-center">
       <div class="register-container">
           <h2>Kayıt Ol</h2>
 
-          @if(session('success'))
-            <div class="alert bg-success text-light">{{ session()->getFlash('success') }}</div>
-          @endif
+          {% if session('success') %}
+            <div class="alert bg-success text-light">{{ session().getFlash('success') }}</div>
+          {% endif %}
 
-          @if(session('errors'))
-              @php
-                $errors = session()->getFlash('errors')
-              @endphp
-          @endif
+          {% set errors = session().getFlash('errors') %}
 
           <form method="post">
+            {{ csrf() }}
               <div class="form-group">
                   <label for="username">Kullanıcı Adı</label>
                   <input type="text" name="username" id="username">
-                  @if(isset($errors['username'][0]))
-                    <div class="alert bg-danger text-light">{{ $errors['username'][0] }}</div>
-                  @endif
+                  {% if errors.username is defined and errors.username[0] is defined %}
+                    <div class="alert bg-danger text-light">{{ errors.username[0] }}</div>
+                  {% endif %}
               </div>
 
               <div class="form-group">
                   <label for="email">E-posta</label>
                   <input type="email" name="email" id="email">
-                  @if(isset($errors['email'][0]))
-                    <div class="alert bg-danger text-light">{{ $errors['email'][0] }}</div>
-                  @endif
+                  {% if errors.email is defined and errors.email[0] is defined %}
+                    <div class="alert bg-danger text-light">{{ errors.email[0] }}</div>
+                  {% endif %}
               </div>
 
               <div class="form-group">
                   <label for="password">Şifre</label>
                   <input type="password" name="password" id="password">
-                  @if(isset($errors['password'][0]))
-                    <div class="alert bg-danger text-light">{{ $errors['password'][0] }}</div>
-                  @endif
+                  {% if errors.password is defined and errors.password[0] is defined %}
+                    <div class="alert bg-danger text-light">{{ errors.password[0] }}</div>
+                  {% endif %}
               </div>
 
               <div class="form-group">
                   <label for="password2">Şifre Tekrar</label>
                   <input type="password" name="password2" id="password2">
-                  @if(isset($errors['password2'][0]))
-                    <div class="alert bg-danger text-light">{{ $errors['password2'][0] }}</div>
-                  @endif
+                  {% if errors.password2 is defined and errors.password2[0] is defined %}
+                    <div class="alert bg-danger text-light">{{ errors.password2[0] }}</div>
+                  {% endif %}
               </div>
 
               <button type="submit" class="btn">Kayıt Ol</button>
@@ -126,5 +120,4 @@
       </div>
     </div>
   </div>
-
-@endsection
+{% endblock %}

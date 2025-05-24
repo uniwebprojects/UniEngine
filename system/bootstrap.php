@@ -17,8 +17,7 @@ use Uniengine\system\core\ {
 
 View::init(
     ROOT_DIR . '/app/view',
-    ROOT_DIR . '/storage/views',
-    'tpl'
+    ROOT_DIR . '/storage/views'
 );
 
 $registry = Registry::getInstance();
