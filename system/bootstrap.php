@@ -11,7 +11,10 @@ use Uniengine\system\core\ {
     Route,
     View,
     Session,
-    Language
+    Language,
+    Event,
+    EventService,
+    ExtensionLoader
 };
 
 
@@ -27,9 +30,13 @@ $registry->set('response', new Response());
 $registry->set('session', new Session());
 $registry->set('language', new Language());
 
-$route = new Route($registry, $registry->request);
+$route = new Route($registry, $registry->request, $registry->response);
 $registry->set('route', $route);
 
 Provider::boot();
 
-echo PHP_EOL . '<!-- Total execution time: ' . number_format(microtime(true) - CMS_START, 6) . ' seconds -->';
+$eventService = new EventService();
+Event::init($eventService);
+
+$extensionLoader = new ExtensionLoader(ROOT_DIR . '/app/extensions/');
+$extensionLoader->loadAll();

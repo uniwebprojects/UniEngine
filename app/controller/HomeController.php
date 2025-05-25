@@ -10,8 +10,8 @@ class HomeController extends Controller
 {
     public function index(string $lang = null)
     {
-        $data = new \StdClass;
-        $data->lang = $lang;
-        return $this->load->view('main', ['data' => $data]);
+        $this->data->lang = $lang;
+        $this->data->title = 'Main page';
+        return $this->load->view('main', ['data' => $this->data]);
     }
 }

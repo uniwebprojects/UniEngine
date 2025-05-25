@@ -8,10 +8,6 @@ use Uniengine\app\controller\RegisterController;
 
 $route->get('/{lang}', [HomeController::class, 'index'])->name('main');
 
-$route->get('/about', function () {
-	return view('main');
-})->name('about');
-
 $route->get('/register', [RegisterController::class, 'index'])->name('register.index');
 $route->post('/register', [RegisterController::class, 'register']);
 

@@ -1,5 +1,5 @@
-@extends('layouts.layout')
+{% extends 'layouts/layout.tpl' %}
 
-@section('main')
+{% block main %}
 	<center><h2>This page not found!</h2></center>
-@endsection
+{% endblock %}

@@ -3,6 +3,7 @@
 namespace Uniengine\app\controller;
 
 use Uniengine\system\core\Controller;
+use Uniengine\system\core\Event;
 
 
 
@@ -11,6 +12,9 @@ class RegisterController extends Controller
     public function index()
     {
         $this->data->title = 'Register';
+
+        Event::dispatch('user.registered', 'Cavid');
+
         return $this->load->view('register', ['data' => $this->data]);
     }
 

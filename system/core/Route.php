@@ -9,8 +9,9 @@ class Route
     protected string $prefix = '';
     protected array $prefixStack = [];
     protected ?\Closure $fallback = null;
-    protected Request $request;
     protected Registry $registry;
+    protected Request $request;
+    protected Response $response;
     protected string $lastMethod = '';
 
 
@@ -21,10 +22,11 @@ class Route
     ];
 
 
-    public function __construct(Registry $registry, Request $request)
+    public function __construct(Registry $registry, Request $request, Response $response)
     {
         $this->registry = $registry;
         $this->request = $request;
+        $this->response = $response;
     }
 
 
@@ -39,7 +41,9 @@ class Route
         }
 
         if ($this->fallback) {
-            return call_user_func($this->fallback);
+            $this->response->setStatusCode(404);
+            $this->response->setOutput(call_user_func($this->fallback));
+            return $this->response->output();
         }
 
         return $this->errorPage();
@@ -61,7 +65,7 @@ class Route
                     }
 
                     if (is_array($cb) && is_string($cb[0])) {
-                        $controller = new $cb[0]($this->registry);
+                        $controller = new $cb[0]();
                         return call_user_func_array([$controller, $cb[1]], $params);
                     }
 
@@ -160,8 +164,9 @@ class Route
 
     private function errorPage(int $code = 404)
     {
-        $this->registry->response->setStatusCode($code);
-        return View::render('errors.404');
+        $this->response->setStatusCode($code);
+        $this->response->setOutput(View::render('errors/404'));
+        return $this->response->output();
     }
 
 

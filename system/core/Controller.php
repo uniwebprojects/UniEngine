@@ -2,14 +2,16 @@
 
 namespace Uniengine\system\core;
 
+use Uniengine\system\core\Registry;
+
 abstract class Controller
 {
     protected Registry $registry;
 
-    public function __construct(Registry $registry)
+    public function __construct()
     {
-        $this->registry = $registry;
-        $this->data = new \StdClass;
+        $this->registry = Registry::getInstance();
+        $this->data = (object) [];
     }
 
     public function __get(string $key): mixed

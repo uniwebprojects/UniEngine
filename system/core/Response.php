@@ -7,7 +7,7 @@ class Response
     protected int $statusCode = 200;
     protected array $headers = [];
     protected string $content = '';
-    protected int $compressionLevel = 1;
+    protected int $compressionLevel = 0;
     protected bool $isCacheEnabled = true;
 
     public function __construct()
@@ -23,6 +23,7 @@ class Response
         $this->setHeader('Cache-Control', 'public, max-age=31536000'); 
         $this->setHeader('Expires', gmdate('D, d M Y H:i:s', time() + 31536000) . ' GMT'); 
         $this->setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload'); 
+        $this->setHeader('Content-Type', 'text/html; charset=UTF-8');
     }
 
     public function setStatusCode(int $status): self
@@ -97,9 +98,11 @@ class Response
             }
         }
 
-        if (ob_get_level()) {
-            ob_end_clean();
+        if (ob_get_length() > 0) {
+            ob_clean();
         }
+
+        $this->content .= PHP_EOL . '<!-- Total execution time: ' . number_format(microtime(true) - CMS_START, 6) . ' seconds -->';
 
         if ($this->shouldCompress()) {
             return gzencode($this->content, $this->compressionLevel);
