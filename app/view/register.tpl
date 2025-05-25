@@ -81,6 +81,8 @@
 
           {% set errors = session().getFlash('errors') %}
 
+          {{ dump(data.event) }}
+
           <form method="post">
             {{ csrf() }}
               <div class="form-group">

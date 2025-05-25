@@ -11,13 +11,18 @@ class Event
         self::$dispatcher = $dispatcher;
     }
 
-    public static function listen(string $event, callable $listener): void
+    public static function listen(string $event, callable $listener, int $priority = 0): void
     {
-        self::$dispatcher->listen($event, $listener);
+        self::$dispatcher->listen($event, $listener, $priority);
     }
 
-    public static function dispatch(string $event, ...$payload): void
+    public static function dispatch(string $event, ...$payload): array|string
     {
-        self::$dispatcher->dispatch($event, ...$payload);
+        return self::$dispatcher->dispatch($event, ...$payload);
+    }
+
+    public static function stop(): void
+    {
+        self::$dispatcher->stopPropagation();
     }
 }

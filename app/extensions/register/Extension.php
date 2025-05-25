@@ -6,24 +6,20 @@ use Uniengine\system\core\Event;
 
 class Extension
 {
-    public function registerListeners(): void
+    public function registerListeners()
     {
-        Event::listen('before:user.registered', function($user) {
+
+        Event::listen('controller.CategoryController.index.before', function ($params) {
             $file = fopen("test.txt","a");
-            fwrite($file,"User Registered before!");
+            fwrite($file,'Before : ' . json_encode($params));
             fclose($file);
         });
 
-        Event::listen('user.registered', function($user) {
+        Event::listen('controller.CategoryController.index.after', function ($params) {
             $file = fopen("test.txt","a");
-            fwrite($file,"User Registered!");
+            fwrite($file,'After : ' . json_encode($params));
             fclose($file);
         });
 
-        Event::listen('after:user.registered', function($user) {
-            $file = fopen("test.txt","a");
-            fwrite($file,"User Registered after!");
-            fclose($file);
-        });
     }
 }

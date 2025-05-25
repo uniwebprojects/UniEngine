@@ -13,7 +13,8 @@ class RegisterController extends Controller
     {
         $this->data->title = 'Register';
 
-        Event::dispatch('user.registered', 'Cavid');
+        $user = ['id' => 1, 'name' => 'Cavid'];
+        $this->data->event = Event::dispatch('user.registered', $user);
 
         return $this->load->view('register', ['data' => $this->data]);
     }

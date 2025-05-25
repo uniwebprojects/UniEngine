@@ -17,7 +17,7 @@ class View
 
         self::$twig = new Environment($loader, [
             'cache' => $cachePath,
-            'debug' => false,
+            'debug' => true,
             'auto_reload' => true,
         ]);
 

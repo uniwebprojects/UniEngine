@@ -37,6 +37,5 @@ Provider::boot();
 
 $eventService = new EventService();
 Event::init($eventService);
-
 $extensionLoader = new ExtensionLoader(ROOT_DIR . '/app/extensions/');
 $extensionLoader->loadAll();

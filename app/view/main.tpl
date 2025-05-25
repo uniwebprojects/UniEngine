@@ -15,6 +15,11 @@
                 <h2>Yan Panel</h2>
                 <p>Burada yan panelin içeriği bulunuyor.</p>
             </div>
+            <div>
+                {% import 'categories.tpl' as categories %}
+
+                {{ categories.render(data.categories) }}
+            </div>
         </div>
     </div>
 {% endblock %}

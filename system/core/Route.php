@@ -37,7 +37,13 @@ class Route
         $callback = $this->matchRoute($method, $path);
 
         if ($callback) {
-            return call_user_func($callback);
+            Event::dispatch("controller.before", $method, $path);
+
+            $result = call_user_func($callback);
+
+            Event::dispatch("controller.after", $method, $path, $result);
+
+            return $result;
         }
 
         if ($this->fallback) {
@@ -65,8 +71,20 @@ class Route
                     }
 
                     if (is_array($cb) && is_string($cb[0])) {
-                        $controller = new $cb[0]();
-                        return call_user_func_array([$controller, $cb[1]], $params);
+                        $controllerName = $cb[0];
+                        $methodName = $cb[1];
+
+                        $controllerNameShort = (new \ReflectionClass($controllerName))->getShortName();
+                        $eventName = "controller.{$controllerNameShort}.{$methodName}";
+
+                        Event::dispatch("$eventName.before", $params);
+
+                        $controller = new $controllerName();
+                        $result = call_user_func_array([$controller, $methodName], $params);
+
+                        Event::dispatch("$eventName.after", $params);
+
+                        return $result;
                     }
 
                     return $this->errorPage();
