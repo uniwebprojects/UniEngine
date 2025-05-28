@@ -29,8 +29,17 @@ class View
         self::$twig->addFunction(new TwigFunction($name, $callback, $isSafe));
     }
 
+    public static function addGlobal(string $name, $callback): void
+    {
+        if (is_callable($callback)) {
+            $callback = $callback();
+        }
+
+        self::$twig->addGlobal($name, $callback);
+    }
+
     public static function render(string $template, array $data = []): string
     {
-        return self::$twig->render($template . '.tpl', $data);
+        return self::$twig->render(str_replace('.','/',$template) . '.tpl', $data);
     }
 }

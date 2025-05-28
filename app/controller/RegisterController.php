@@ -32,10 +32,10 @@ class RegisterController extends Controller
 
         if ($validate->fails()) {
             $this->session->setFlash('errors', $validate->errors());
-            return $this->response->redirect('/register');
+            return $this->response->back();
         }
 
         $this->session->setFlash('success', 'You have registered successfully!');
-        return $this->response->redirect('/register');
+        return $this->response->back();
     }
 }

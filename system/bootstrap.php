@@ -34,8 +34,7 @@ $route = new Route($registry, $registry->request, $registry->response);
 $registry->set('route', $route);
 
 Provider::boot();
+Event::init(new EventService());
 
-$eventService = new EventService();
-Event::init($eventService);
-$extensionLoader = new ExtensionLoader(ROOT_DIR . '/app/extensions/');
-$extensionLoader->loadAll();
+// $extensionLoader = new ExtensionLoader(ROOT_DIR . '/app/extensions/');
+// $extensionLoader->loadAll();

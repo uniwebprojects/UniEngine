@@ -23,7 +23,6 @@ class Response
         $this->setHeader('Cache-Control', 'public, max-age=31536000'); 
         $this->setHeader('Expires', gmdate('D, d M Y H:i:s', time() + 31536000) . ' GMT'); 
         $this->setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload'); 
-        $this->setHeader('Content-Type', 'text/html; charset=UTF-8');
     }
 
     public function setStatusCode(int $status): self

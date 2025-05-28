@@ -21,8 +21,8 @@ class ExtensionLoader
 
             if (class_exists($className)) {
                 $extension = new $className();
-                if (method_exists($extension, 'registerListeners')) {
-                    $extension->registerListeners();
+                if (method_exists($extension, 'register')) {
+                    $extension->register();
                 }
                 $this->loadedExtensions[] = $extension;
             }

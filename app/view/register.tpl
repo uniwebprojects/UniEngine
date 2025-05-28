@@ -75,13 +75,11 @@
       <div class="register-container">
           <h2>Kayıt Ol</h2>
 
-          {% if session('success') %}
-            <div class="alert bg-success text-light">{{ session().getFlash('success') }}</div>
+          {% if session.hasFlash('success') %}
+            <div class="alert bg-success text-light">{{ session('success') }}</div>
           {% endif %}
 
-          {% set errors = session().getFlash('errors') %}
-
-          {{ dump(data.event) }}
+          {% set errors = session('errors') %}
 
           <form method="post">
             {{ csrf() }}

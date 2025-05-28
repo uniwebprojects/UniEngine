@@ -26,11 +26,11 @@
       <div class="col-md-8">
         <div class="contact-form">
           <h2 class="mb-4">{{ lang('contact_heading') }}</h2>
-    			{% if session('success') %}
-    				<div class="alert bg-success text-light">{{ session.getFlash('success') }}</div>
+    			{% if session.hasFlash('success') %}
+    				<div class="alert bg-success text-light">{{ session('success') }}</div>
     			{% endif %}
 
-          {% set errors = session().getFlash('errors') %}
+          {% set errors = session('errors') %}
           {% if errors %}
               {% for field, messages in errors %}
                   {% for message in messages %}

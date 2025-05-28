@@ -3,18 +3,23 @@
 use Uniengine\system\core\Registry;
 
 if (!function_exists('session')) {
-    function session(string $key = null): mixed
+    function session(string $key = null)
     {
         $registry = Registry::getInstance();
         $session = $registry->session;
-        
-        if ($key) {
-            return $session->hasFlash($key);
+
+        if ($key === null) {
+            return $session;
         }
-        
-        return $session;
+
+        if ($session->hasFlash($key)) {
+            return $session->getFlash($key);
+        }
+
+        return $session->get($key);
     }
 }
+
 
 if (!function_exists('lang')) {
     function lang(string $key, string $default = ''): mixed
@@ -40,6 +45,7 @@ if (!function_exists('view')) {
     function view(string $name, array $params = []): string
     {
         $registry = Registry::getInstance();
+        
         return $registry->load->view($name, $params);
     }
 }

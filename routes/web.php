@@ -25,3 +25,5 @@ $route->prefix('admin')->group(function ($route) {
 		return 'admin login';
 	});
 });
+
+$route->get('/admin/contact', [AdminHomeController::class, 'index']);
