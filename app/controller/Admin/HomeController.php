@@ -10,6 +10,6 @@ class HomeController extends Controller
 {
     public function index()
     {
-        return $this->load->view('admin.contact');
+        return $this->load->view('admin.home');
     }
 }
