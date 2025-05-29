@@ -18,12 +18,16 @@ use Uniengine\system\core\ {
 };
 
 
+$registry = Registry::getInstance();
+
+$config = require_once ROOT_DIR . '/app/config.php';
+$registry->set('app', $config);
+
 View::init(
-    ROOT_DIR . '/app/view',
+    ROOT_DIR . '/app/views/' . app('template'),
     ROOT_DIR . '/storage/views'
 );
 
-$registry = Registry::getInstance();
 $registry->set('load', new Loader($registry));
 $registry->set('request', new Request());
 $registry->set('response', new Response());

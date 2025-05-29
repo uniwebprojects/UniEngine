@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ data.title }}</title>
-
+    <link rel="canonical" href="{{ (data.url ?? (app('site_url') ~ '/' ~ app('default_lang')))|trim('/') }}" />
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
 </head>
@@ -23,13 +23,13 @@
                         <a class="nav-link active" aria-current="page" href="{{ route('main') }}">Ana Sayfa</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('about') }}">Hakkında</a>
+                        <a class="nav-link" href="{{ route('about.index', {'lang': app('default_lang')}) }}">Hakkında</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register.index') }}">Kayıt Ol</a>
+                        <a class="nav-link" href="{{ route('register.index', {'lang': app('default_lang')}) }}">Kayıt Ol</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('contact.index') }}">İletişim</a>
+                        <a class="nav-link" href="{{ route('contact.index', {'lang': app('default_lang')}) }}">İletişim</a>
                     </li>
                 </ul>
             </div>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\app\controller;
+namespace Uniengine\app\controllers;
 
 use Uniengine\system\core\Controller;
 
@@ -8,14 +8,17 @@ use Uniengine\system\core\Controller;
 
 class ContactController extends Controller
 {
-    public function index()
+    public function index(string $lang = null)
     {
-        $data = new \StdClass;
-        $language = $this->load->language("en.contact");
+        if (!$lang) {
+            return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
+        }
+        $this->data->language = $this->load->language("en.contact");
 
-        $data->title = $language['contact_heading'];
+        $this->data->title = $language['contact_heading'];
+        $this->data->url = $this->request->getFullUrl();
 
-        $content = $this->load->view('contact', ['data' => $data]);
+        $content = $this->load->view('contact', ['data' => $this->data]);
         $this->response->setOutput($content);
         return $this->response->output();
     }

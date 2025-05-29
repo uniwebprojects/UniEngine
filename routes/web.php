@@ -1,18 +1,21 @@
 <?php
 
-use Uniengine\app\controller\HomeController;
-use Uniengine\app\controller\ContactController;
-use Uniengine\app\controller\CategoryController;
-use Uniengine\app\controller\Admin\HomeController as AdminHomeController;
-use Uniengine\app\controller\RegisterController;
+use Uniengine\app\controllers\HomeController;
+use Uniengine\app\controllers\ContactController;
+use Uniengine\app\controllers\CategoryController;
+use Uniengine\app\controllers\Admin\HomeController as AdminHomeController;
+use Uniengine\app\controllers\RegisterController;
+use Uniengine\app\controllers\AboutController;
 
 $route->get('/{lang}', [HomeController::class, 'index'])->name('main');
 
-$route->get('/register', [RegisterController::class, 'index'])->name('register.index');
-$route->post('/register', [RegisterController::class, 'register']);
+$route->get('/{lang}/register', [RegisterController::class, 'index'])->name('register.index');
+$route->post('/api/register', [RegisterController::class, 'register'])->name('register.register');
 
-$route->get('/contact', [ContactController::class, 'index'])->name('contact.index');
-$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
+$route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.index');
+
+$route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
+$route->post('/api/contact', [ContactController::class, 'send'])->name('contact.send');
 
 $route->get('/{lang}/{seocat}/{newsid}-{seourl}', [CategoryController::class, 'index'])->where('newsid', '[0-9]+')->where('seourl', '[a-zA-Z0-9\-]+')->where('seocat', '[a-zA-Z0-9/\-]+')->name('cat.id.news');
 $route->get('/{lang}/{seocat}', [CategoryController::class, 'index'])->where('seocat', '[a-zA-Z0-9/\-]+')->name('cat');

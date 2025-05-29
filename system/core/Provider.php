@@ -25,6 +25,10 @@ class Provider
 			return view($name, $params);
 		});
 
+		View::addDirective('app', function(string $key) {
+			return app($key);
+		});
+
 		View::addDirective('csrf', function() {
 		    $token = Csrf::generate();
 		    return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';

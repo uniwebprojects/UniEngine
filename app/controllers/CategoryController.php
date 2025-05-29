@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\app\controller;
+namespace Uniengine\app\controllers;
 
 use Uniengine\system\core\Controller;
 
@@ -10,6 +10,9 @@ class CategoryController extends Controller
 {
     public function index(string $lang = null, string $seocat, int $newsid = null, string $seourl = null)
     {
+        if (!$lang) {
+            return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
+        }
         $data = new \StdClass;
         if( $lang ) {
             $data->lang = $lang;

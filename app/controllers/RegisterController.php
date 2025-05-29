@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\app\controller;
+namespace Uniengine\app\controllers;
 
 use Uniengine\system\core\Controller;
 use Uniengine\system\core\Event;
@@ -9,8 +9,11 @@ use Uniengine\system\core\Event;
 
 class RegisterController extends Controller
 {
-    public function index()
+    public function index(string $lang = null)
     {
+        if (!$lang) {
+            return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
+        }
         $this->data->title = 'Register';
 
         $user = ['id' => 1, 'name' => 'Cavid'];

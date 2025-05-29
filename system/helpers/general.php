@@ -49,3 +49,13 @@ if (!function_exists('view')) {
         return $registry->load->view($name, $params);
     }
 }
+
+if (!function_exists('app')) {
+    function app(string $key)
+    {
+        $registry = Registry::getInstance();
+        $app = $registry->app;
+        
+        return $app[$key];
+    }
+}

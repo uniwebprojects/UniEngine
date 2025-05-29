@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\app\controller\Admin;
+namespace Uniengine\app\controllers\Admin;
 
 use Uniengine\system\core\Controller;
 
