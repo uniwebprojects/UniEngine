@@ -17,7 +17,7 @@ $route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.ind
 $route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
 $route->post('/api/contact', [ContactController::class, 'send'])->name('contact.send');
 
-$route->get('/{lang}/{seocat}/{newsid}-{seourl}', [CategoryController::class, 'index'])->where('newsid', '[0-9]+')->where('seourl', '[a-zA-Z0-9\-]+')->where('seocat', '[a-zA-Z0-9/\-]+')->name('cat.id.news');
+$route->get('/{lang}/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])->where('newsid', '[0-9]+')->where('seourl', '[a-zA-Z0-9\-]+')->where('seocat', '[a-zA-Z0-9/\-]+')->name('cat.id.news');
 $route->get('/{lang}/{seocat}', [CategoryController::class, 'index'])->where('seocat', '[a-zA-Z0-9/\-]+')->name('cat');
 
 $route->prefix('admin')->group(function ($route) {

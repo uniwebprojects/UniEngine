@@ -115,6 +115,11 @@ class Session
         return $_SESSION[$key] ?? false;
     }
 
+    public function has(string $key): bool
+    {
+        return isset($_SESSION[$key]['message']);
+    }
+
     public function remove(string $key): void
     {
         unset($_SESSION[$key]);

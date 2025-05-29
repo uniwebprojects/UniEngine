@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ lang|default('tr') }}">
+<html lang="{{ lang|default(app('default_lang')) }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,18 +18,26 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav">
+                <ul class="navbar-nav ml-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="{{ route('main') }}">Ana Sayfa</a>
+                        <a class="nav-link active" aria-current="page" href="{{ route('main', {'lang': data.lang}) }}">Ana Sayfa</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('about.index', {'lang': app('default_lang')}) }}">Hakkında</a>
+                        <a class="nav-link" href="{{ route('about.index', {'lang': data.lang}) }}">Hakkında</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('register.index', {'lang': app('default_lang')}) }}">Kayıt Ol</a>
+                        <a class="nav-link" href="{{ route('register.index', {'lang': data.lang}) }}">Kayıt Ol</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('contact.index', {'lang': app('default_lang')}) }}">İletişim</a>
+                        <a class="nav-link" href="{{ route('contact.index', {'lang': data.lang}) }}">İletişim</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ route('main', {'lang': data.lang}) }}">Azərbaycan dili</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="{{ route('main', {'lang': data.lang}) }}">İngilis dili</a>
                     </li>
                 </ul>
             </div>

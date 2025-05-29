@@ -13,7 +13,7 @@ class AboutController extends Controller
         if (!$lang) {
             return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
         }
-
+        $this->data->lang = $lang;
         $this->data->title = 'About';
         $this->data->url = $this->request->getFullUrl();
 

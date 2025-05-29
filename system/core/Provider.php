@@ -30,11 +30,15 @@ class Provider
 		});
 
 		View::addDirective('csrf', function() {
-		    $token = Csrf::generate();
-		    return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';
+			$token = Csrf::generate();
+			return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';
 		}, ['is_safe' => ['html']]);
 
 		View::addGlobal('session', session());
+
+		if (!session()->has('lang')) {
+			session()->set('lang', app('default_lang'));
+		}
 
 	}
 }

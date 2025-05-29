@@ -15,7 +15,7 @@ class RegisterController extends Controller
             return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
         }
         $this->data->title = 'Register';
-
+        $this->data->lang = $lang;
         $user = ['id' => 1, 'name' => 'Cavid'];
         $this->data->event = Event::dispatch('user.registered', $user);
 

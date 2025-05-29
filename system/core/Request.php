@@ -72,8 +72,20 @@ class Request
     public function getPath(): string
     {
         $url = $this->getFullUrl();
-        $url = trim(str_replace(BASE_URL, '', $url), '/');
+        $urlPath = parse_url($url, PHP_URL_PATH);
 
+        if ($urlPath !== '/' && substr($urlPath, -1) === '/') {
+            $newPath = rtrim($urlPath, '/');
+            $queryString = $this->server('QUERY_STRING', '');
+            if ($queryString) {
+                $newPath .= '?' . $queryString;
+            }
+
+            header("Location: " . $newPath, 301);
+            exit;
+        }
+
+        $url = trim(str_replace(BASE_URL, '', $url), '/');
         $queries = parse_url($url, PHP_URL_QUERY);
         $path = str_replace('?'.$queries, '', $url);
 
@@ -81,7 +93,7 @@ class Request
             parse_str($queries, $this->queries);
         }
 
-        return $path === '' ? '/' : '/'.$path;
+        return $path === '' ? '/' : '/' . $path;
     }
 
     public function query(string $query = null): mixed

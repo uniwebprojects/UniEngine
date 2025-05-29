@@ -14,7 +14,7 @@ class ContactController extends Controller
             return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
         }
         $this->data->language = $this->load->language("en.contact");
-
+        $this->data->lang = $lang;
         $this->data->title = $language['contact_heading'];
         $this->data->url = $this->request->getFullUrl();
 
@@ -35,11 +35,11 @@ class ContactController extends Controller
 
         if ($validator->fails()) {
             $this->session->setFlash('errors', $validator->errors());
-            return $this->response->redirect('/contact');
+            return $this->response->back();
         }
 
         $language = $this->load->language("en.contact");
         $this->session->setFlash('success', $language['contact_success']);
-        return $this->response->redirect('/contact');
+        return $this->response->back();
     }
 }
