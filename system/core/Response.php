@@ -119,8 +119,14 @@ class Response
         exit;
     }
 
-    public function back(int $status = 302): void
+    public function back(string $section = null, int $status = 302): void
     {
-        $this->redirect($_SERVER['HTTP_REFERER'] ?? '/', $status);
+        $url = $_SERVER['HTTP_REFERER'] ?? '/';
+
+        if ($section !== null) {
+            $url .= '#' . $section;
+        }
+
+        $this->redirect($url, $status);
     }
 }

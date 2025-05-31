@@ -20,10 +20,10 @@ class CategoryController extends Controller
 
         if ($newsid == null || $seourl == null) {
             $categoryList = explode('/', $seocat);
-            return end($categoryList);
+            return end($categoryList) . '<br>lang: ' . $lang . '<br>seocat: ' . $seocat . '<br>id: ' . $newsid . '<br>seourl: ' . $seourl;
         } else {
             $newsTitle = str_replace('-', ' ', $seourl);
-            return $newsid . ' - ' . ucwords($newsTitle);
+            return $newsid . ' - ' . ucwords($newsTitle) . '<br>lang: ' . $lang . '<br>seocat: ' . $seocat . '<br>id: ' . $newsid . '<br>seourl: ' . $seourl;
         }
 
         $data->seocat = $seocat;

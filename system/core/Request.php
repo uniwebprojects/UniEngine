@@ -4,20 +4,22 @@ namespace Uniengine\system\core;
 
 class Request
 {
-    private static ?Request $instance = null;
-
     private array $get;
     private array $post;
     private array $server;
     private array $files;
     private array $queries = [];
+    private Registry $registry;
+    private Response $response;
 
-    public function __construct()
+    public function __construct(Registry $registry)
     {
         $this->get = $_GET ?? [];
         $this->post = $_POST ?? [];
         $this->server = $_SERVER ?? [];
         $this->files = $_FILES ?? [];
+        $this->registry = $registry;
+        $this->response = $registry->response;
     }
 
     public function get(string $key = null, $default = null): mixed
@@ -71,29 +73,43 @@ class Request
 
     public function getPath(): string
     {
-        $url = $this->getFullUrl();
-        $urlPath = parse_url($url, PHP_URL_PATH);
+        $fullUrl = $this->getFullUrl();
+        $parsedUrl = parse_url($fullUrl);
 
-        if ($urlPath !== '/' && substr($urlPath, -1) === '/') {
-            $newPath = rtrim($urlPath, '/');
-            $queryString = $this->server('QUERY_STRING', '');
-            if ($queryString) {
-                $newPath .= '?' . $queryString;
+        $path = $parsedUrl['path'] ?? '/';
+        $query = $parsedUrl['query'] ?? '';
+        $method = $this->getMethod();
+
+        if ($path !== '/' && str_ends_with($path, '/')) {
+            $newPath = rtrim($path, '/');
+            if ($query) {
+                $newPath .= '?' . $query;
             }
-
-            header("Location: " . $newPath, 301);
-            exit;
+            $this->response->redirect($newPath, 301);
         }
 
-        $url = trim(str_replace(BASE_URL, '', $url), '/');
-        $queries = parse_url($url, PHP_URL_QUERY);
-        $path = str_replace('?'.$queries, '', $url);
-
-        if ($queries) {
-            parse_str($queries, $this->queries);
+        $cleanPath = preg_replace('#/+#', '/', $path);
+        if ($cleanPath !== $path) {
+            $code = $method === 'get' ? 308 : 303;
+            $newPath = $cleanPath;
+            if ($query) {
+                $newPath .= '?' . $query;
+            }
+            $this->response->redirect($newPath, $code);
         }
 
-        return $path === '' ? '/' : '/' . $path;
+        if ($query) {
+            parse_str($query, $this->queries);
+        }
+
+        $basePath = rtrim(parse_url(BASE_URL, PHP_URL_PATH) ?? '', '/');
+        if ($basePath && str_starts_with($cleanPath, $basePath)) {
+            $cleanPath = substr($cleanPath, strlen($basePath));
+        }
+
+        $cleanPath = trim($cleanPath, '/');
+
+        return $cleanPath === '' ? '/' : '/' . $cleanPath;
     }
 
     public function query(string $query = null): mixed

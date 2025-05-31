@@ -29,8 +29,8 @@ View::init(
 );
 
 $registry->set('load', new Loader($registry));
-$registry->set('request', new Request());
 $registry->set('response', new Response());
+$registry->set('request', new Request($registry));
 $registry->set('session', new Session());
 $registry->set('language', new Language());
 
