@@ -10,6 +10,7 @@ class CategoryController extends Controller
 {
     public function index(string $lang = null, string $seocat, int $newsid = null, string $seourl = null)
     {
+        // return '<br>lang: ' . $lang . '<br>seocat: ' . $seocat . '<br>id: ' . $newsid . '<br>seourl: ' . $seourl;
         if (!$lang) {
             return $this->response->redirect('/' . app('default_lang') . $this->request->getPath(), 301);
         }

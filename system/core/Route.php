@@ -13,12 +13,14 @@ class Route
     protected Request $request;
     protected Response $response;
     protected string $lastMethod = '';
+    protected array $middlewares = [];
+    protected array $middlewareStack = [];
 
 
     protected array $regexPatterns = [
+        '{lang}' => '?(?:([a-z]{2}))?',
         '{id}' => '([0-9]+)',
         '{all}' => '([^.]+)/?',
-        '{lang}' => '?(?:([a-z]{2}))?',
     ];
 
 
@@ -39,7 +41,21 @@ class Route
         if ($callback) {
             Event::dispatch("controller.before", $method, $path);
 
-            $result = call_user_func($callback);
+            $middlewareStack = array_reverse($this->middlewares ?? []);
+            
+            $next = function() use ($callback) {
+                return call_user_func($callback);
+            };
+
+            foreach ($middlewareStack as $middlewareClass) {
+                $middlewareInstance = new $middlewareClass();
+                $previousNext = $next;
+                $next = function() use ($middlewareInstance, $previousNext) {
+                    return $middlewareInstance->handle($this->request, $previousNext);
+                };
+            }
+
+            $result = $next();
 
             Event::dispatch("controller.after", $method, $path, $result);
 
@@ -58,41 +74,55 @@ class Route
 
     private function matchRoute($method, $path)
     {
-        foreach ($this->routes[$method] as $route => $callback) {
+        foreach ($this->routes[$method] as $route => $data) {
             $regexPattern = $this->generateRegex($route);
             if (preg_match($regexPattern, $path, $matches)) {
-
-                return function () use ($callback, $matches) {
-                    $cb = $callback['callback'];
+                return function () use ($data, $matches) {
+                    $cb = $data['callback'];
                     $params = array_slice($matches, 1);
+                    $middlewares = array_reverse($data['middlewares'] ?? []);
 
-                    if ($cb instanceof \Closure) {
-                        return call_user_func_array($cb, $params);
+                    $next = function() use ($cb, $params) {
+                        if ($cb instanceof \Closure) {
+                            return call_user_func_array($cb, $params);
+                        }
+
+                        if (is_array($cb) && is_string($cb[0])) {
+                            $controllerName = $cb[0];
+                            $methodName = $cb[1];
+
+                            $controllerNameShort = (new \ReflectionClass($controllerName))->getShortName();
+                            $eventName = "controller.{$controllerNameShort}.{$methodName}";
+
+                            Event::dispatch("$eventName.before", $params);
+
+                            $controller = new $controllerName();
+                            $result = call_user_func_array([$controller, $methodName], $params);
+
+                            Event::dispatch("$eventName.after", $params);
+
+                            return $result;
+                        }
+
+                        return $this->errorPage();
+                    };
+
+                    foreach ($middlewares as $middlewareClass) {
+                        $middlewareInstance = new $middlewareClass();
+                        $previousNext = $next;
+                        $next = function () use ($middlewareInstance, $previousNext) {
+                            return $middlewareInstance->handle($this->request, $previousNext);
+                        };
                     }
 
-                    if (is_array($cb) && is_string($cb[0])) {
-                        $controllerName = $cb[0];
-                        $methodName = $cb[1];
-
-                        $controllerNameShort = (new \ReflectionClass($controllerName))->getShortName();
-                        $eventName = "controller.{$controllerNameShort}.{$methodName}";
-
-                        Event::dispatch("$eventName.before", $params);
-
-                        $controller = new $controllerName();
-                        $result = call_user_func_array([$controller, $methodName], $params);
-
-                        Event::dispatch("$eventName.after", $params);
-
-                        return $result;
-                    }
-
-                    return $this->errorPage();
+                    return $next();
                 };
             }
         }
+
         return null;
     }
+
 
 
     private function generateRegex($route)
@@ -154,10 +184,17 @@ class Route
 
     public function group(callable $callback)
     {
+        $this->prefixStack[] = $this->prefix;
+        $this->middlewareStack[] = $this->middlewares;
+
         $callback($this);
+
         $this->prefix = array_pop($this->prefixStack) ?? '';
+        $this->middlewares = array_pop($this->middlewareStack) ?? [];
+
         return $this;
     }
+
 
 
     public function has(string $name): bool
@@ -188,8 +225,37 @@ class Route
     }
 
 
+    public function middleware($middleware)
+    {
+        if ($this->lastMethod) {
+            $route = array_key_last($this->routes[$this->lastMethod]);
+            if (!isset($this->routes[$this->lastMethod][$route]['middlewares'])) {
+                $this->routes[$this->lastMethod][$route]['middlewares'] = [];
+            }
+
+            if (is_array($middleware)) {
+                $this->routes[$this->lastMethod][$route]['middlewares'] = array_merge(
+                    $this->routes[$this->lastMethod][$route]['middlewares'], $middleware
+                );
+            } else {
+                $this->routes[$this->lastMethod][$route]['middlewares'][] = $middleware;
+            }
+        } else {
+            if (is_array($middleware)) {
+                $this->middlewares = array_merge($this->middlewares, $middleware);
+            } else {
+                $this->middlewares[] = $middleware;
+            }
+        }
+
+        return $this;
+    }
+
+
+
     public function __call(string $method, array $args)
     {
+        $this->lastMethod = '';
         $path = trim($args[0], '/');
         if ($this->prefix) {
             $path = trim($this->prefix, '/') . '/' . $path;
@@ -199,9 +265,15 @@ class Route
         $callback = $args[1];
 
         if (in_array($method, $this->validMethods)) {
-            $this->routes[$method][$path]['callback'] = $callback;
+            $this->routes[$method][$path] = [
+                'callback' => $callback,
+                'middlewares' => $this->middlewares,
+            ];
             $this->lastMethod = $method;
         }
+
         return $this;
     }
+
+
 }
