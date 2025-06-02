@@ -7,9 +7,8 @@ class Route
     protected array $routes = [];
     protected array $validMethods = ['get','post','put','patch','options','delete'];
     protected string $prefix = '';
-    protected array $prefixStack = [];
+    protected array $prefixStack = [''];
     protected ?\Closure $fallback = null;
-    protected Registry $registry;
     protected Request $request;
     protected Response $response;
     protected string $lastMethod = '';
@@ -24,9 +23,8 @@ class Route
     ];
 
 
-    public function __construct(Registry $registry, Request $request, Response $response)
+    public function __construct(Request $request, Response $response)
     {
-        $this->registry = $registry;
         $this->request = $request;
         $this->response = $response;
     }
@@ -184,44 +182,11 @@ class Route
 
     public function group(callable $callback)
     {
-        $this->prefixStack[] = $this->prefix;
-        $this->middlewareStack[] = $this->middlewares;
-
         $callback($this);
-
+        $this->lastMethod = '';
         $this->prefix = array_pop($this->prefixStack) ?? '';
         $this->middlewares = array_pop($this->middlewareStack) ?? [];
-
         return $this;
-    }
-
-
-
-    public function has(string $name): bool
-    {
-        foreach ($this->routes as $methodRoutes) {
-            foreach ($methodRoutes as $data) {
-                if (isset($data['name']) && $data['name'] === $name) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
-
-    public function fallback(\Closure $callback)
-    {
-        $this->fallback = $callback;
-        return $this;
-    }
-
-
-    private function errorPage(int $code = 404)
-    {
-        $this->response->setStatusCode($code);
-        $this->response->setOutput(View::render('errors/404'));
-        return $this->response->output();
     }
 
 
@@ -251,6 +216,42 @@ class Route
         return $this;
     }
 
+
+    public function withoutMiddleware()
+    {
+        $route = array_key_last($this->routes[$this->lastMethod]);
+        if ($route) {
+            $this->routes[$this->lastMethod][$route]['middlewares'] = [];
+        }
+    }
+
+
+    public function has(string $name): bool
+    {
+        foreach ($this->routes as $methodRoutes) {
+            foreach ($methodRoutes as $data) {
+                if (isset($data['name']) && $data['name'] === $name) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+
+    public function fallback(\Closure $callback)
+    {
+        $this->fallback = $callback;
+        return $this;
+    }
+
+
+    private function errorPage(int $code = 404)
+    {
+        $this->response->setStatusCode($code);
+        $this->response->setOutput(View::render('errors/404'));
+        return $this->response->output();
+    }
 
 
     public function __call(string $method, array $args)

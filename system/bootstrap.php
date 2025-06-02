@@ -30,11 +30,11 @@ View::init(
 
 $registry->set('load', new Loader($registry));
 $registry->set('response', new Response());
-$registry->set('request', new Request($registry));
+$registry->set('request', new Request($registry->response));
 $registry->set('session', new Session());
 $registry->set('language', new Language());
 
-$route = new Route($registry, $registry->request, $registry->response);
+$route = new Route($registry->request, $registry->response);
 $registry->set('route', $route);
 
 Provider::boot();

@@ -9,17 +9,15 @@ class Request
     private array $server;
     private array $files;
     private array $queries = [];
-    private Registry $registry;
     private Response $response;
 
-    public function __construct(Registry $registry)
+    public function __construct(Response $response)
     {
         $this->get = $_GET ?? [];
         $this->post = $_POST ?? [];
         $this->server = $_SERVER ?? [];
         $this->files = $_FILES ?? [];
-        $this->registry = $registry;
-        $this->response = $registry->response;
+        $this->response = $response;
     }
 
     public function get(string $key = null, $default = null): mixed
