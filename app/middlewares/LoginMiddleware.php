@@ -4,14 +4,23 @@ namespace Uniengine\app\middlewares;
 
 use Uniengine\system\core\Middleware;
 use Uniengine\system\core\Request;
+use Uniengine\system\core\Registry;
 
 class LoginMiddleware implements Middleware
 {
-    public function handle(Request $request, callable $next): mixed
+    protected Registry $registry;
+
+    public function __construct()
     {
-        if ($request->getMethod() == 'get') {
-            return 'login middleware!';
+        $this->registry = Registry::getInstance();
+    }
+
+    public function handle(Request $request, callable $next)
+    {
+        if ($this->registry->session->has('admin')) {
+            return $this->registry->response->redirect('/admin');
         }
+
         return $next();
     }
 }

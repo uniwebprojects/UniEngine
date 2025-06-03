@@ -22,35 +22,30 @@ $route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.ind
 $route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
 $route->post('/api/contact', [ContactController::class, 'send'])->name('contact.send');
 
-$route->prefix('admin')->middleware([AuthMiddleware::class, LoginMiddleware::class])->group(function ($route) {
+$route->prefix('admin')->group(function ($route) {
 	$route->get('/', [AdminHomeController::class, 'index']);
 	$route->get('/login', function () {
 		return 'admin login';
-	});
+	})->withoutMiddleware()->middleware([LoginMiddleware::class]);
 
 	$route->prefix('categories')->group(function ($route) {
 		$route->get('/add', function () {
 			return 'categories add';
 		});
 	});
-});
+}, [AuthMiddleware::class]);
 
 
-$route->prefix('test')->middleware([AuthMiddleware::class, LoginMiddleware::class])
+$route->prefix('test')
 ->group(function ($route) {
 	$route->get('/', function() {
 		return 'test';
-	})->withoutMiddleware();
+	});
 
 	$route->get('/yeni', function() {
 		return 'yeni';
 	});
 });
-
-$route->get('/bili', function() {
-	return 'bili';
-})->middleware([AuthMiddleware::class,LoginMiddleware::class]);
-
 
 
 

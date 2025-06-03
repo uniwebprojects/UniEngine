@@ -4,7 +4,7 @@ namespace Uniengine\system\core;
 
 class Route
 {
-    protected array $routes = [];
+    public array $routes = [];
     protected array $validMethods = ['get','post','put','patch','options','delete'];
     protected string $prefix = '';
     protected array $prefixStack = [''];
@@ -180,41 +180,42 @@ class Route
     }
 
 
-    public function group(callable $callback)
-    {
-        $callback($this);
-        $this->lastMethod = '';
-        $this->prefix = array_pop($this->prefixStack) ?? '';
-        $this->middlewares = array_pop($this->middlewareStack) ?? [];
-        return $this;
+public function group(callable $callback, array $middlewares = [])
+{
+    $this->middlewareStack[] = $this->middlewares;
+    $this->middlewares = array_merge($this->middlewares, $middlewares);
+
+    $callback($this);
+
+    $this->middlewares = array_pop($this->middlewareStack);
+    $this->prefix = array_pop($this->prefixStack) ?? '';
+
+    return $this;
+}
+
+
+
+public function middleware($middleware)
+{
+    $route = array_key_last($this->routes[$this->lastMethod]);
+    if (!$route) return $this;
+
+    if (!isset($this->routes[$this->lastMethod][$route]['middlewares'])) {
+        $this->routes[$this->lastMethod][$route]['middlewares'] = [];
     }
 
-
-    public function middleware($middleware)
-    {
-        if ($this->lastMethod) {
-            $route = array_key_last($this->routes[$this->lastMethod]);
-            if (!isset($this->routes[$this->lastMethod][$route]['middlewares'])) {
-                $this->routes[$this->lastMethod][$route]['middlewares'] = [];
-            }
-
-            if (is_array($middleware)) {
-                $this->routes[$this->lastMethod][$route]['middlewares'] = array_merge(
-                    $this->routes[$this->lastMethod][$route]['middlewares'], $middleware
-                );
-            } else {
-                $this->routes[$this->lastMethod][$route]['middlewares'][] = $middleware;
-            }
-        } else {
-            if (is_array($middleware)) {
-                $this->middlewares = array_merge($this->middlewares, $middleware);
-            } else {
-                $this->middlewares[] = $middleware;
-            }
-        }
-
-        return $this;
+    if (!is_array($middleware)) {
+        $middleware = [$middleware];
     }
+
+    $this->routes[$this->lastMethod][$route]['middlewares'] = array_merge(
+        $this->routes[$this->lastMethod][$route]['middlewares'],
+        $middleware
+    );
+
+    return $this;
+}
+
 
 
     public function withoutMiddleware()
@@ -223,6 +224,8 @@ class Route
         if ($route) {
             $this->routes[$this->lastMethod][$route]['middlewares'] = [];
         }
+
+        return $this;
     }
 
 
@@ -254,27 +257,28 @@ class Route
     }
 
 
-    public function __call(string $method, array $args)
-    {
-        $this->lastMethod = '';
-        $path = trim($args[0], '/');
-        if ($this->prefix) {
-            $path = trim($this->prefix, '/') . '/' . $path;
-        }
-        $path = '/' . trim($path, '/');
-
-        $callback = $args[1];
-
-        if (in_array($method, $this->validMethods)) {
-            $this->routes[$method][$path] = [
-                'callback' => $callback,
-                'middlewares' => $this->middlewares,
-            ];
-            $this->lastMethod = $method;
-        }
-
-        return $this;
+public function __call(string $method, array $args)
+{
+    $this->lastMethod = '';
+    $path = trim($args[0], '/');
+    if ($this->prefix) {
+        $path = trim($this->prefix, '/') . '/' . $path;
     }
+    $path = '/' . $path;
+
+    $callback = $args[1];
+
+    if (in_array($method, $this->validMethods)) {
+        $this->routes[$method][$path] = [
+            'callback' => $callback,
+            'middlewares' => $this->middlewares,
+        ];
+        $this->lastMethod = $method;
+    }
+
+    return $this;
+}
+
 
 
 }
