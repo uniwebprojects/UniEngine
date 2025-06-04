@@ -30,11 +30,18 @@ class Request
 
     public function post(string $key = null, $default = null): mixed
     {
-        if ($key) {
-            return $this->post[$key] ?? $default;
+        if (strpos($this->server('CONTENT_TYPE'), 'application/json') !== false) {
+            $post = json_decode(file_get_contents('php://input'), true);
+        } else {
+            $post = $this->post;
         }
-        return $this->post;
+
+        if ($key) {
+            return $post[$key] ?? $default;
+        }
+        return $post;
     }
+
 
     public function server(string $key, $default = null): mixed
     {
@@ -123,5 +130,39 @@ class Request
     {
         $validator = Validator::getInstance();
         return $validator->validate($data, $rules, $messages, $attributes);
+    }
+
+    public function getHeader(string $name): ?string
+    {
+        if (function_exists('getallheaders')) {
+            $headers = getallheaders();
+            foreach ($headers as $key => $value) {
+                if (strcasecmp($key, $name) === 0) {
+                    return $value;
+                }
+            }
+        }
+
+        $headerName = 'HTTP_' . strtoupper(str_replace('-', '_', $name));
+        if (isset($_SERVER[$headerName])) {
+            return $_SERVER[$headerName];
+        }
+
+        if ($name === 'Content-Type' && isset($_SERVER['CONTENT_TYPE'])) {
+            return $_SERVER['CONTENT_TYPE'];
+        }
+        if ($name === 'Authorization') {
+            if (isset($_SERVER['HTTP_AUTHORIZATION'])) {
+                return $_SERVER['HTTP_AUTHORIZATION'];
+            }
+            if (function_exists('apache_request_headers')) {
+                $requestHeaders = apache_request_headers();
+                if (isset($requestHeaders['Authorization'])) {
+                    return $requestHeaders['Authorization'];
+                }
+            }
+        }
+
+        return null;
     }
 }

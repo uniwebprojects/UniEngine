@@ -8,8 +8,18 @@ use Uniengine\app\controllers\RegisterController;
 use Uniengine\app\controllers\AboutController;
 use Uniengine\app\middlewares\AuthMiddleware;
 use Uniengine\app\middlewares\LoginMiddleware;
+use Uniengine\app\controllers\UserController;
+use Uniengine\app\middlewares\JwtAuthMiddleware;
 
 
+$route->prefix('api')->group(function($route) {
+
+	$route->prefix('users')->group(function($route) {
+		$route->get('/', [UserController::class, 'index']);
+		$route->post('/get', [UserController::class, 'get']);
+	});
+
+}, [JwtAuthMiddleware::class]);
 
 
 $route->get('/{lang}', [HomeController::class, 'index'])->name('main');
@@ -46,6 +56,7 @@ $route->prefix('test')
 		return 'yeni';
 	});
 });
+
 
 
 

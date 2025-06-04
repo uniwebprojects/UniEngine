@@ -101,8 +101,6 @@ class Response
             ob_clean();
         }
 
-        $this->content .= PHP_EOL . '<!-- Total execution time: ' . number_format(microtime(true) - CMS_START, 6) . ' seconds -->';
-
         if ($this->shouldCompress()) {
             return gzencode($this->content, $this->compressionLevel);
         } else {

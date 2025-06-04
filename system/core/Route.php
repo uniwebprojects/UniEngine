@@ -264,7 +264,7 @@ public function __call(string $method, array $args)
     if ($this->prefix) {
         $path = trim($this->prefix, '/') . '/' . $path;
     }
-    $path = '/' . $path;
+    $path = '/' . trim($path, '/');
 
     $callback = $args[1];
 
