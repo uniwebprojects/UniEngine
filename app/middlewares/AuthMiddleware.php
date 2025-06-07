@@ -18,7 +18,7 @@ class AuthMiddleware implements Middleware
     public function handle(Request $request, callable $next)
     {
         if (!$this->registry->session->has('admin')) {
-            return $this->registry->response->redirect('/admin/login');
+            return $this->registry->response->redirect('/' . trim(app('admin_path'), '/') . '/login');
         }
 
         return $next();

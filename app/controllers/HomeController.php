@@ -11,7 +11,7 @@ class HomeController extends Controller
     public function index(string $lang = null)
     {
         if (!$lang) {
-            return $this->response->redirect('/'.app('default_lang', 301));
+            return $this->response->redirect('/' . app('default_lang'), 301);
         }
         $this->data->lang = $lang;
         $this->data->title = 'Main page';

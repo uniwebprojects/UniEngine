@@ -9,7 +9,6 @@ use Uniengine\app\controllers\AboutController;
 use Uniengine\app\middlewares\AuthMiddleware;
 use Uniengine\app\middlewares\LoginMiddleware;
 use Uniengine\app\controllers\UserController;
-use Uniengine\app\middlewares\JwtAuthMiddleware;
 
 
 $route->prefix('api')->group(function($route) {
@@ -19,20 +18,20 @@ $route->prefix('api')->group(function($route) {
 		$route->post('/get', [UserController::class, 'get']);
 	});
 
-}, [JwtAuthMiddleware::class]);
+});
 
 
 $route->get('/{lang}', [HomeController::class, 'index'])->name('main');
 
 $route->get('/{lang}/register', [RegisterController::class, 'index'])->name('register.index');
-$route->post('/api/register', [RegisterController::class, 'register'])->name('register.register');
+$route->post('/register', [RegisterController::class, 'register'])->name('register.register');
 
 $route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.index');
 
 $route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
-$route->post('/api/contact', [ContactController::class, 'send'])->name('contact.send');
+$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
-$route->prefix('admin')->group(function ($route) {
+$route->prefix(app('admin_path'))->group(function ($route) {
 	$route->get('/', [AdminHomeController::class, 'index']);
 	$route->get('/login', function () {
 		return 'admin login';
@@ -55,7 +54,7 @@ $route->prefix('test')
 	$route->get('/yeni', function() {
 		return 'yeni';
 	});
-});
+}, [LoginMiddleware::class]);
 
 
 
