@@ -82,7 +82,6 @@
           {% set errors = session('errors') %}
 
           <form method="post" action="{{ route('register.register') }}">
-            {{ csrf() }}
               <div class="form-group">
                   <label for="username">Kullanıcı Adı</label>
                   <input type="text" name="username" id="username">

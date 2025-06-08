@@ -106,49 +106,37 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
             $context['_seq'] = CoreExtension::ensureTraversable(($context["errors"] ?? null));
             foreach ($context['_seq'] as $context["field"] => $context["messages"]) {
                 // line 36
-                yield "                  ";
-                $context['_parent'] = $context;
-                $context['_seq'] = CoreExtension::ensureTraversable($context["messages"]);
-                foreach ($context['_seq'] as $context["_key"] => $context["message"]) {
-                    // line 37
-                    yield "                      <div class=\"alert bg-danger text-light\">";
-                    yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($context["message"], "html", null, true);
-                    yield "</div>
-                  ";
-                }
-                $_parent = $context['_parent'];
-                unset($context['_seq'], $context['_key'], $context['message'], $context['_parent']);
-                $context = array_intersect_key($context, $_parent) + $_parent;
-                // line 39
-                yield "              ";
+                yield "                  <div class=\"alert bg-danger text-light\">";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v0 = $context["messages"]) && is_array($_v0) || $_v0 instanceof ArrayAccess ? ($_v0[0] ?? null) : null), "html", null, true);
+                yield "</div>
+              ";
             }
             $_parent = $context['_parent'];
             unset($context['_seq'], $context['field'], $context['messages'], $context['_parent']);
             $context = array_intersect_key($context, $_parent) + $_parent;
-            // line 40
+            // line 38
             yield "          ";
         }
-        // line 41
+        // line 39
         yield "
           <form id=\"contactForm\" method=\"POST\" action=\"";
-        // line 42
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('route')->getCallable()("contact.send"), "html", null, true);
+        // line 40
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('route')->getCallable()("contact.send", ["lang" => CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 40)]), "html", null, true);
         yield "\">
-            ";
-        // line 43
-        yield $this->env->getFunction('csrf')->getCallable()();
-        yield "
             <div class=\"mb-3\">
               <label for=\"name\" class=\"form-label\">";
-        // line 45
+        // line 42
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_full_name"), "html", null, true);
         yield "</label>
-              <input type=\"text\" class=\"form-control\" id=\"name\" name=\"name\">
+              <input type=\"text\" class=\"form-control\" id=\"name\" name=\"name\" value=\"";
+        // line 43
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('old')->getCallable()("name"), "html", null, true);
+        yield "\">
             </div>
 
             <div class=\"mb-3\">
               <label for=\"email\" class=\"form-label\">";
-        // line 50
+        // line 47
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_email"), "html", null, true);
         yield "</label>
               <input type=\"text\" class=\"form-control\" id=\"email\" name=\"email\">
@@ -156,14 +144,14 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
 
             <div class=\"mb-3\">
               <label for=\"message\" class=\"form-label\">";
-        // line 55
+        // line 52
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_message"), "html", null, true);
         yield "</label>
               <textarea class=\"form-control\" id=\"message\" name=\"message\" rows=\"5\"></textarea>
             </div>
 
             <button type=\"submit\" class=\"btn btn-primary\" name=\"send\">";
-        // line 59
+        // line 56
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_send"), "html", null, true);
         yield "</button>
             <div class=\"mt-3\" id=\"formMessage\" style=\"display:none;\"></div>
@@ -198,7 +186,7 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  167 => 59,  160 => 55,  152 => 50,  144 => 45,  139 => 43,  135 => 42,  132 => 41,  129 => 40,  123 => 39,  114 => 37,  109 => 36,  104 => 35,  101 => 34,  99 => 33,  96 => 32,  90 => 30,  88 => 29,  84 => 28,  58 => 4,  51 => 3,  40 => 1,);
+        return array (  155 => 56,  148 => 52,  140 => 47,  133 => 43,  129 => 42,  124 => 40,  121 => 39,  118 => 38,  109 => 36,  104 => 35,  101 => 34,  99 => 33,  96 => 32,  90 => 30,  88 => 29,  84 => 28,  58 => 4,  51 => 3,  40 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -238,17 +226,14 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
           {% set errors = session('errors') %}
           {% if errors %}
               {% for field, messages in errors %}
-                  {% for message in messages %}
-                      <div class=\"alert bg-danger text-light\">{{ message }}</div>
-                  {% endfor %}
+                  <div class=\"alert bg-danger text-light\">{{ messages[0] }}</div>
               {% endfor %}
           {% endif %}
 
-          <form id=\"contactForm\" method=\"POST\" action=\"{{ route('contact.send') }}\">
-            {{ csrf() }}
+          <form id=\"contactForm\" method=\"POST\" action=\"{{ route('contact.send', {'lang': data.lang}) }}\">
             <div class=\"mb-3\">
               <label for=\"name\" class=\"form-label\">{{ lang('contact_full_name') }}</label>
-              <input type=\"text\" class=\"form-control\" id=\"name\" name=\"name\">
+              <input type=\"text\" class=\"form-control\" id=\"name\" name=\"name\" value=\"{{ old('name') }}\">
             </div>
 
             <div class=\"mb-3\">

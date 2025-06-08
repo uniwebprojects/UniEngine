@@ -59,3 +59,13 @@ if (!function_exists('app')) {
         return $app[$key];
     }
 }
+
+if (!function_exists('old')) {
+    function old(string $key, $default = null)
+    {
+        $registry = Registry::getInstance();
+        $session = $registry->session;
+        
+        return $session->old($key, $default);
+    }
+}

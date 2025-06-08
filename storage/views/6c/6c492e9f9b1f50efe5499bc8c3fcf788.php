@@ -149,68 +149,64 @@ class __TwigTemplate_fc1c444fa58d7ee05d6b4e343f639b31 extends Template
         // line 84
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('route')->getCallable()("register.register"), "html", null, true);
         yield "\">
-            ";
-        // line 85
-        yield $this->env->getFunction('csrf')->getCallable()();
-        yield "
               <div class=\"form-group\">
                   <label for=\"username\">Kullanıcı Adı</label>
                   <input type=\"text\" name=\"username\" id=\"username\">
                   ";
-        // line 89
-        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", true, true, false, 89) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", false, true, false, 89), 0, [], "array", true, true, false, 89))) {
-            // line 90
+        // line 88
+        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", true, true, false, 88) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", false, true, false, 88), 0, [], "array", true, true, false, 88))) {
+            // line 89
             yield "                    <div class=\"alert bg-danger text-light\">";
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v0 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", false, false, false, 90)) && is_array($_v0) || $_v0 instanceof ArrayAccess ? ($_v0[0] ?? null) : null), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v0 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "username", [], "any", false, false, false, 89)) && is_array($_v0) || $_v0 instanceof ArrayAccess ? ($_v0[0] ?? null) : null), "html", null, true);
             yield "</div>
                   ";
         }
-        // line 92
+        // line 91
         yield "              </div>
 
               <div class=\"form-group\">
                   <label for=\"email\">E-posta</label>
                   <input type=\"email\" name=\"email\" id=\"email\">
                   ";
-        // line 97
-        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", true, true, false, 97) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", false, true, false, 97), 0, [], "array", true, true, false, 97))) {
-            // line 98
+        // line 96
+        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", true, true, false, 96) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", false, true, false, 96), 0, [], "array", true, true, false, 96))) {
+            // line 97
             yield "                    <div class=\"alert bg-danger text-light\">";
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v1 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", false, false, false, 98)) && is_array($_v1) || $_v1 instanceof ArrayAccess ? ($_v1[0] ?? null) : null), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v1 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "email", [], "any", false, false, false, 97)) && is_array($_v1) || $_v1 instanceof ArrayAccess ? ($_v1[0] ?? null) : null), "html", null, true);
             yield "</div>
                   ";
         }
-        // line 100
+        // line 99
         yield "              </div>
 
               <div class=\"form-group\">
                   <label for=\"password\">Şifre</label>
                   <input type=\"password\" name=\"password\" id=\"password\">
                   ";
-        // line 105
-        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", true, true, false, 105) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", false, true, false, 105), 0, [], "array", true, true, false, 105))) {
-            // line 106
+        // line 104
+        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", true, true, false, 104) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", false, true, false, 104), 0, [], "array", true, true, false, 104))) {
+            // line 105
             yield "                    <div class=\"alert bg-danger text-light\">";
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v2 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", false, false, false, 106)) && is_array($_v2) || $_v2 instanceof ArrayAccess ? ($_v2[0] ?? null) : null), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v2 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password", [], "any", false, false, false, 105)) && is_array($_v2) || $_v2 instanceof ArrayAccess ? ($_v2[0] ?? null) : null), "html", null, true);
             yield "</div>
                   ";
         }
-        // line 108
+        // line 107
         yield "              </div>
 
               <div class=\"form-group\">
                   <label for=\"password2\">Şifre Tekrar</label>
                   <input type=\"password\" name=\"password2\" id=\"password2\">
                   ";
-        // line 113
-        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", true, true, false, 113) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", false, true, false, 113), 0, [], "array", true, true, false, 113))) {
-            // line 114
+        // line 112
+        if ((CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", true, true, false, 112) && CoreExtension::getAttribute($this->env, $this->source, CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", false, true, false, 112), 0, [], "array", true, true, false, 112))) {
+            // line 113
             yield "                    <div class=\"alert bg-danger text-light\">";
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v3 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", false, false, false, 114)) && is_array($_v3) || $_v3 instanceof ArrayAccess ? ($_v3[0] ?? null) : null), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape((($_v3 = CoreExtension::getAttribute($this->env, $this->source, ($context["errors"] ?? null), "password2", [], "any", false, false, false, 113)) && is_array($_v3) || $_v3 instanceof ArrayAccess ? ($_v3[0] ?? null) : null), "html", null, true);
             yield "</div>
                   ";
         }
-        // line 116
+        // line 115
         yield "              </div>
 
               <button type=\"submit\" class=\"btn\">Kayıt Ol</button>
@@ -243,7 +239,7 @@ class __TwigTemplate_fc1c444fa58d7ee05d6b4e343f639b31 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  214 => 116,  208 => 114,  206 => 113,  199 => 108,  193 => 106,  191 => 105,  184 => 100,  178 => 98,  176 => 97,  169 => 92,  163 => 90,  161 => 89,  154 => 85,  150 => 84,  147 => 83,  145 => 82,  142 => 81,  136 => 79,  134 => 78,  58 => 4,  51 => 3,  40 => 1,);
+        return array (  210 => 115,  204 => 113,  202 => 112,  195 => 107,  189 => 105,  187 => 104,  180 => 99,  174 => 97,  172 => 96,  165 => 91,  159 => 89,  157 => 88,  150 => 84,  147 => 83,  145 => 82,  142 => 81,  136 => 79,  134 => 78,  58 => 4,  51 => 3,  40 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -332,7 +328,6 @@ class __TwigTemplate_fc1c444fa58d7ee05d6b4e343f639b31 extends Template
           {% set errors = session('errors') %}
 
           <form method=\"post\" action=\"{{ route('register.register') }}\">
-            {{ csrf() }}
               <div class=\"form-group\">
                   <label for=\"username\">Kullanıcı Adı</label>
                   <input type=\"text\" name=\"username\" id=\"username\">

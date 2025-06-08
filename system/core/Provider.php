@@ -29,10 +29,14 @@ class Provider
 			return app($key);
 		});
 
-		View::addDirective('csrf', function() {
-			$token = Csrf::generate();
-			return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';
-		}, ['is_safe' => ['html']]);
+		View::addDirective('old', function(string $key, $default = null) {
+			return old($key, $default);
+		});
+
+		// View::addDirective('csrf', function() {
+		// 	$token = Csrf::generate();
+		// 	return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';
+		// }, ['is_safe' => ['html']]);
 
 		View::addGlobal('session', session());
 

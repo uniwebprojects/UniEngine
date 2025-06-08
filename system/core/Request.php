@@ -11,6 +11,7 @@ class Request
     private array $queries = [];
     private Response $response;
 
+
     public function __construct(Response $response)
     {
         $this->get = $_GET ?? [];
@@ -20,6 +21,7 @@ class Request
         $this->response = $response;
     }
 
+
     public function get(string $key = null, $default = null): mixed
     {
         if ($key) {
@@ -27,6 +29,7 @@ class Request
         }
         return $this->get;
     }
+
 
     public function post(string $key = null, $default = null): mixed
     {
@@ -48,10 +51,12 @@ class Request
         return $this->server[$key] ?? $default;
     }
 
+
     public function file(string $key): mixed
     {
         return $this->files[$key] ?? null;
     }
+
 
     private function sanitize(mixed $data): mixed
     {
@@ -66,56 +71,43 @@ class Request
         return $data;
     }
 
+
     public function getMethod(): string
     {
         return strtolower($this->server('REQUEST_METHOD', 'get'));
     }
+
 
     public function getFullUrl(): string
     {
         return $this->server('HTTPS', 'http') . '://' . $this->server('HTTP_HOST', 'localhost') . $this->server('REQUEST_URI', '/');
     }
 
+
     public function getPath(): string
     {
         $fullUrl = $this->getFullUrl();
-        $parsedUrl = parse_url($fullUrl);
-
-        $path = $parsedUrl['path'] ?? '/';
-        $query = $parsedUrl['query'] ?? '';
         $method = $this->getMethod();
+        $parsed = parse_url($fullUrl);
 
-        if ($path !== '/' && str_ends_with($path, '/')) {
-            $newPath = rtrim($path, '/');
-            if ($query) {
-                $newPath .= '?' . $query;
-            }
-            $this->response->redirect($newPath, 301);
+        $path = $parsed['path'] ?? '/';
+        $query = $parsed['query'] ?? '';
+
+        $basePath = rtrim(parse_url(BASE_URL, PHP_URL_PATH) ?? '', '/');
+        if ($basePath && str_starts_with($path, $basePath)) {
+            $path = substr($path, strlen($basePath));
         }
 
-        $cleanPath = preg_replace('#/+#', '/', $path);
-        if ($cleanPath !== $path) {
-            $code = $method === 'get' ? 308 : 303;
-            $newPath = $cleanPath;
-            if ($query) {
-                $newPath .= '?' . $query;
-            }
-            $this->response->redirect($newPath, $code);
-        }
+        $path = '/' . trim($path, '/');
+        $path = preg_replace('#/+#', '/', $path);
 
         if ($query) {
             parse_str($query, $this->queries);
         }
 
-        $basePath = rtrim(parse_url(BASE_URL, PHP_URL_PATH) ?? '', '/');
-        if ($basePath && str_starts_with($cleanPath, $basePath)) {
-            $cleanPath = substr($cleanPath, strlen($basePath));
-        }
-
-        $cleanPath = trim($cleanPath, '/');
-
-        return $cleanPath === '' ? '/' : '/' . $cleanPath;
+        return $path === '' ? '/' : $path;
     }
+
 
     public function query(string $query = null): mixed
     {
@@ -126,11 +118,13 @@ class Request
         return $this->queries;
     }
 
+
     public function validate(array $data, array $rules, array $messages = [], array $attributes = [])
     {
         $validator = Validator::getInstance();
         return $validator->validate($data, $rules, $messages, $attributes);
     }
+
 
     public function getHeader(string $name): ?string
     {
@@ -165,4 +159,5 @@ class Request
 
         return null;
     }
+
 }

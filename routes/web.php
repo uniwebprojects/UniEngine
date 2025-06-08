@@ -8,6 +8,7 @@ use Uniengine\app\controllers\RegisterController;
 use Uniengine\app\controllers\AboutController;
 use Uniengine\app\middlewares\AuthMiddleware;
 use Uniengine\app\middlewares\LoginMiddleware;
+use Uniengine\app\middlewares\PathMiddleware;
 use Uniengine\app\controllers\UserController;
 
 
@@ -20,16 +21,6 @@ $route->prefix('api')->group(function($route) {
 
 });
 
-
-$route->get('/{lang}', [HomeController::class, 'index'])->name('main');
-
-$route->get('/{lang}/register', [RegisterController::class, 'index'])->name('register.index');
-$route->post('/register', [RegisterController::class, 'register'])->name('register.register');
-
-$route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.index');
-
-$route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
-$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
 $route->prefix(app('admin_path'))->group(function ($route) {
 	$route->get('/', [AdminHomeController::class, 'index']);
@@ -45,26 +36,25 @@ $route->prefix(app('admin_path'))->group(function ($route) {
 }, [AuthMiddleware::class]);
 
 
-$route->prefix('test')
-->group(function ($route) {
-	$route->get('/', function() {
-		return 'test';
-	});
 
-	$route->get('/yeni', function() {
-		return 'yeni';
-	});
-}, [LoginMiddleware::class]);
+$route->prefix('{lang}')->group(function($route) {
+	$route->get('/', [HomeController::class, 'index'])->name('main');
 
+	$route->get('/register', [RegisterController::class, 'index'])->name('register.index');
+	$route->post('/register', [RegisterController::class, 'register'])->name('register.register');
 
+	$route->get('/about', [AboutController::class, 'index'])->name('about.index');
 
+	$route->get('/contact', [ContactController::class, 'index'])->name('contact.index');
+	$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
-$route->get('/{lang}/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])
-	->where('seocat', '[a-zA-Z0-9/\-]{3,}')
-	->where('newsid', '[0-9]+')
-	->where('seourl', '[a-zA-Z0-9\-]+')
-	->name('cat.id.news');
+	$route->get('/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])
+		->where('seocat', '[a-zA-Z0-9/\-]{3,}')
+		->where('newsid', '[0-9]+')
+		->where('seourl', '[a-zA-Z0-9\-]+')
+		->name('cat.id.news');
 
-$route->get('/{lang}/{seocat}', [CategoryController::class, 'index'])
-	->where('seocat', '[a-zA-Z0-9/\-]{3,}')
-	->name('cat');
+	$route->get('/{seocat}', [CategoryController::class, 'index'])
+		->where('seocat', '[a-zA-Z0-9/\-]{3,}')
+		->name('cat');
+}, [PathMiddleware::class]);

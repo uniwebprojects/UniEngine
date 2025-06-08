@@ -125,6 +125,13 @@ class Session
         unset($_SESSION[$key]);
     }
 
+    public function old(string $key, $default = null)
+    {
+        $oldInput = $this->getFlash('old_input');
+
+        return $oldInput[$key] ?? $default;
+    }
+
     public function destroy(): void
     {
         $_SESSION = [];

@@ -33,17 +33,14 @@
           {% set errors = session('errors') %}
           {% if errors %}
               {% for field, messages in errors %}
-                  {% for message in messages %}
-                      <div class="alert bg-danger text-light">{{ message }}</div>
-                  {% endfor %}
+                  <div class="alert bg-danger text-light">{{ messages[0] }}</div>
               {% endfor %}
           {% endif %}
 
-          <form id="contactForm" method="POST" action="{{ route('contact.send') }}">
-            {{ csrf() }}
+          <form id="contactForm" method="POST" action="{{ route('contact.send', {'lang': data.lang}) }}">
             <div class="mb-3">
               <label for="name" class="form-label">{{ lang('contact_full_name') }}</label>
-              <input type="text" class="form-control" id="name" name="name">
+              <input type="text" class="form-control" id="name" name="name" value="{{ old('name') }}">
             </div>
 
             <div class="mb-3">
