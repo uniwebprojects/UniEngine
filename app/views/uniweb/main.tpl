@@ -1,4 +1,5 @@
 {% extends 'layouts/layout.tpl' %}
+{% import 'categories.tpl' as categories %}
 
 {% block title %} Main page {% endblock %}
 
@@ -16,8 +17,6 @@
                 <p>Burada yan panelin içeriği bulunuyor.</p>
             </div>
             <div>
-                {% import 'categories.tpl' as categories %}
-
                 {{ categories.render(data.categories) }}
             </div>
         </div>

@@ -34,10 +34,10 @@
                 </ul>
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="{{ route('main', {'lang': data.lang}) }}">Azərbaycan dili</a>
+                        <a class="nav-link active" aria-current="page" href="{{ transurl(data.lang, data.slug) }}">Azərbaycan dili</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="{{ route('main', {'lang': data.lang}) }}">İngilis dili</a>
+                        <a class="nav-link active" aria-current="page" href="{{ transurl(data.lang, data.slug) }}">İngilis dili</a>
                     </li>
                 </ul>
             </div>

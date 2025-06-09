@@ -17,6 +17,7 @@ class ContactController extends Controller
         $this->data->lang = $lang;
         $this->data->title = $this->data->language['contact_heading'];
         $this->data->url = $this->request->getFullUrl();
+        $this->data->slug = 'contact';
 
         $content = $this->load->view('contact', ['data' => $this->data]);
         $this->response->setOutput($content);

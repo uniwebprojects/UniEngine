@@ -102,13 +102,13 @@ class __TwigTemplate_48ce796a13941cae6091bcbe99794e9c extends Template
                     <li class=\"nav-item\">
                         <a class=\"nav-link active\" aria-current=\"page\" href=\"";
         // line 37
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('route')->getCallable()("main", ["lang" => CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 37)]), "html", null, true);
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('transurl')->getCallable()(CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 37), CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "slug", [], "any", false, false, false, 37)), "html", null, true);
         yield "\">Azərbaycan dili</a>
                     </li>
                     <li class=\"nav-item\">
                         <a class=\"nav-link active\" aria-current=\"page\" href=\"";
         // line 40
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('route')->getCallable()("main", ["lang" => CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 40)]), "html", null, true);
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('transurl')->getCallable()(CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 40), CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "slug", [], "any", false, false, false, 40)), "html", null, true);
         yield "\">İngilis dili</a>
                     </li>
                 </ul>
@@ -206,10 +206,10 @@ class __TwigTemplate_48ce796a13941cae6091bcbe99794e9c extends Template
                 </ul>
                 <ul class=\"navbar-nav ms-auto\">
                     <li class=\"nav-item\">
-                        <a class=\"nav-link active\" aria-current=\"page\" href=\"{{ route('main', {'lang': data.lang}) }}\">Azərbaycan dili</a>
+                        <a class=\"nav-link active\" aria-current=\"page\" href=\"{{ transurl(data.lang, data.slug) }}\">Azərbaycan dili</a>
                     </li>
                     <li class=\"nav-item\">
-                        <a class=\"nav-link active\" aria-current=\"page\" href=\"{{ route('main', {'lang': data.lang}) }}\">İngilis dili</a>
+                        <a class=\"nav-link active\" aria-current=\"page\" href=\"{{ transurl(data.lang, data.slug) }}\">İngilis dili</a>
                     </li>
                 </ul>
             </div>

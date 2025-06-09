@@ -139,7 +139,10 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
         // line 47
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_email"), "html", null, true);
         yield "</label>
-              <input type=\"text\" class=\"form-control\" id=\"email\" name=\"email\">
+              <input type=\"text\" class=\"form-control\" id=\"email\" name=\"email\" value=\"";
+        // line 48
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('old')->getCallable()("email"), "html", null, true);
+        yield "\">
             </div>
 
             <div class=\"mb-3\">
@@ -147,7 +150,10 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
         // line 52
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('lang')->getCallable()("contact_message"), "html", null, true);
         yield "</label>
-              <textarea class=\"form-control\" id=\"message\" name=\"message\" rows=\"5\"></textarea>
+              <textarea class=\"form-control\" id=\"message\" name=\"message\" rows=\"5\">";
+        // line 53
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->env->getFunction('old')->getCallable()("nessage"), "html", null, true);
+        yield "</textarea>
             </div>
 
             <button type=\"submit\" class=\"btn btn-primary\" name=\"send\">";
@@ -186,7 +192,7 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  155 => 56,  148 => 52,  140 => 47,  133 => 43,  129 => 42,  124 => 40,  121 => 39,  118 => 38,  109 => 36,  104 => 35,  101 => 34,  99 => 33,  96 => 32,  90 => 30,  88 => 29,  84 => 28,  58 => 4,  51 => 3,  40 => 1,);
+        return array (  161 => 56,  155 => 53,  151 => 52,  144 => 48,  140 => 47,  133 => 43,  129 => 42,  124 => 40,  121 => 39,  118 => 38,  109 => 36,  104 => 35,  101 => 34,  99 => 33,  96 => 32,  90 => 30,  88 => 29,  84 => 28,  58 => 4,  51 => 3,  40 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -238,12 +244,12 @@ class __TwigTemplate_60059c22f758fc96366c5298dccba08a extends Template
 
             <div class=\"mb-3\">
               <label for=\"email\" class=\"form-label\">{{ lang('contact_email') }}</label>
-              <input type=\"text\" class=\"form-control\" id=\"email\" name=\"email\">
+              <input type=\"text\" class=\"form-control\" id=\"email\" name=\"email\" value=\"{{ old('email') }}\">
             </div>
 
             <div class=\"mb-3\">
               <label for=\"message\" class=\"form-label\">{{ lang('contact_message') }}</label>
-              <textarea class=\"form-control\" id=\"message\" name=\"message\" rows=\"5\"></textarea>
+              <textarea class=\"form-control\" id=\"message\" name=\"message\" rows=\"5\">{{ old('nessage') }}</textarea>
             </div>
 
             <button type=\"submit\" class=\"btn btn-primary\" name=\"send\">{{ lang('contact_send') }}</button>

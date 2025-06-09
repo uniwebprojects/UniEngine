@@ -69,3 +69,10 @@ if (!function_exists('old')) {
         return $session->old($key, $default);
     }
 }
+
+if (!function_exists('transurl')) {
+	function transurl(string $lang = null, string $slug = null): ?string
+	{
+		return $lang;
+	}
+}

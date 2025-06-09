@@ -49,12 +49,12 @@ $route->prefix('{lang}')->group(function($route) {
 	$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
 
 	$route->get('/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])
-		->where('seocat', '[a-zA-Z0-9/\-]{3,}')
+		->where('seocat', '[a-zA-Z0-9/\-]{5,}')
 		->where('newsid', '[0-9]+')
 		->where('seourl', '[a-zA-Z0-9\-]+')
 		->name('cat.id.news');
 
 	$route->get('/{seocat}', [CategoryController::class, 'index'])
-		->where('seocat', '[a-zA-Z0-9/\-]{3,}')
+		->where('seocat', '[a-zA-Z0-9/\-]{5,}')
 		->name('cat');
 }, [PathMiddleware::class]);

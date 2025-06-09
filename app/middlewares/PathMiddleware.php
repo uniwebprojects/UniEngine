@@ -27,6 +27,10 @@ class PathMiddleware implements Middleware
             $path = '/' . app('default_lang') . $path;
         }
 
+        if (!in_array($firstSegment, app('site_langs'))) {
+            return $this->response->errorPage();
+        }
+
         if ($original !== $path) {
             return $this->response->redirect($path, 308);
         }

@@ -127,4 +127,11 @@ class Response
 
         $this->redirect($url, $status);
     }
+
+    public function errorPage(int $code = 404)
+    {
+        $this->setStatusCode($code);
+        $this->setOutput(View::render('errors/404'));
+        return $this->output();
+    }
 }

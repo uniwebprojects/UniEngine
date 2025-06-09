@@ -12,6 +12,7 @@ class Validator
     protected array $rules = [];
     protected array $errors = [];
     protected array $messages = [];
+    protected ?array $defaultMessages = null;
     protected array $attributes = [];
     protected string $locale = 'en';
 
@@ -97,6 +98,10 @@ class Validator
 
     protected function loadMessages(): array
     {
+        if ($this->defaultMessages !== null) {
+            return $this->defaultMessages;
+        }
+
         $path = ROOT_DIR . '/app/languages/' . $this->locale . '/validation.php';
 
         if (file_exists($path)) {
@@ -107,6 +112,7 @@ class Validator
                 unset($messages['attributes']);
             }
 
+            $this->defaultMessages = $messages;
             return $messages;
         }
 
@@ -130,6 +136,7 @@ class Validator
     public function setLocale(string $locale): static
     {
         $this->locale = $locale;
+        $this->defaultMessages = null;
         return $this;
     }
 

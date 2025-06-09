@@ -44,11 +44,14 @@ class __TwigTemplate_a8a6a01281b8dfe24da15f4295c40ad4 extends Template
     protected function doDisplay(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
+        // line 2
+        $macros["categories"] = $this->macros["categories"] = $this->load("categories.tpl", 2)->unwrap();
+        // line 1
         $this->parent = $this->load("layouts/layout.tpl", 1);
         yield from $this->parent->unwrap()->yield($context, array_merge($this->blocks, $blocks));
     }
 
-    // line 3
+    // line 4
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -59,21 +62,21 @@ class __TwigTemplate_a8a6a01281b8dfe24da15f4295c40ad4 extends Template
         yield from [];
     }
 
-    // line 5
+    // line 6
     /**
      * @return iterable<null|scalar|\Stringable>
      */
     public function block_main(array $context, array $blocks = []): iterable
     {
         $macros = $this->macros;
-        // line 6
+        // line 7
         yield "    <!-- Ana İçerik -->
     <div class=\"container mt-5\">
         <div class=\"row\">
             <div class=\"col-md-8\">
                 <p>";
-        // line 10
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", true, true, false, 10)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 10), "dil yok")) : ("dil yok")), "html", null, true);
+        // line 11
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", true, true, false, 11)) ? (Twig\Extension\CoreExtension::default(CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "lang", [], "any", false, false, false, 11), "dil yok")) : ("dil yok")), "html", null, true);
         yield "</p>
                 <h1>Hoşgeldiniz!</h1>
                 <p>Bu, basit bir Bootstrap şablonu ile oluşturulmuş bir sayfadır...</p>
@@ -84,13 +87,8 @@ class __TwigTemplate_a8a6a01281b8dfe24da15f4295c40ad4 extends Template
             </div>
             <div>
                 ";
-        // line 19
-        $macros["categories"] = $this->load("categories.tpl", 19)->unwrap();
         // line 20
-        yield "
-                ";
-        // line 21
-        yield $macros["categories"]->getTemplateForMacro("macro_render", $context, 21, $this->getSourceContext())->macro_render(...[CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "categories", [], "any", false, false, false, 21)]);
+        yield $macros["categories"]->getTemplateForMacro("macro_render", $context, 20, $this->getSourceContext())->macro_render(...[CoreExtension::getAttribute($this->env, $this->source, ($context["data"] ?? null), "categories", [], "any", false, false, false, 20)]);
         yield "
             </div>
         </div>
@@ -120,12 +118,13 @@ class __TwigTemplate_a8a6a01281b8dfe24da15f4295c40ad4 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  93 => 21,  90 => 20,  88 => 19,  76 => 10,  70 => 6,  63 => 5,  52 => 3,  41 => 1,);
+        return array (  91 => 20,  79 => 11,  73 => 7,  66 => 6,  55 => 4,  50 => 1,  48 => 2,  41 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'layouts/layout.tpl' %}
+{% import 'categories.tpl' as categories %}
 
 {% block title %} Main page {% endblock %}
 
@@ -143,8 +142,6 @@ class __TwigTemplate_a8a6a01281b8dfe24da15f4295c40ad4 extends Template
                 <p>Burada yan panelin içeriği bulunuyor.</p>
             </div>
             <div>
-                {% import 'categories.tpl' as categories %}
-
                 {{ categories.render(data.categories) }}
             </div>
         </div>

@@ -33,6 +33,10 @@ class Provider
 			return old($key, $default);
 		});
 
+		View::addDirective('transurl', function(string $lang = null, string $slug = null) {
+			return transurl($lang, $slug);
+		});
+
 		// View::addDirective('csrf', function() {
 		// 	$token = Csrf::generate();
 		// 	return '<input type="hidden" name="csrf_token" value="' . htmlspecialchars($token, ENT_QUOTES, 'UTF-8') . '">';

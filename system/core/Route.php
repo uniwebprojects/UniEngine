@@ -40,7 +40,6 @@ class Route
         if ($matched) {
 
             $middlewares = array_merge($this->middlewares, $matched['middlewares']);
-
             $callback = $matched['callback'];
             $params = $matched['params'];
 
@@ -66,7 +65,7 @@ class Route
                     return $result;
                 }
 
-                return $this->errorPage();
+                return $this->response->errorPage();
             };
 
             foreach (array_reverse($middlewares) as $middlewareClass) {
@@ -85,7 +84,7 @@ class Route
             return $this->response->output();
         }
 
-        return $this->errorPage();
+        return $this->response->errorPage();
     }
 
 
@@ -232,14 +231,6 @@ class Route
     {
         $this->fallback = $callback;
         return $this;
-    }
-
-
-    private function errorPage(int $code = 404)
-    {
-        $this->response->setStatusCode($code);
-        $this->response->setOutput(View::render('errors/404'));
-        return $this->response->output();
     }
 
 
