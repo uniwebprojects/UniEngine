@@ -119,10 +119,10 @@ class Request
     }
 
 
-    public function validate(array $data, array $rules, array $messages = [], array $attributes = [])
+    public function validator()
     {
         $validator = Validator::getInstance();
-        return $validator->validate($data, $rules, $messages, $attributes);
+        return $validator;
     }
 
 

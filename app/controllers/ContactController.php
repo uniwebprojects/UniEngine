@@ -31,11 +31,15 @@ class ContactController extends Controller
 
         $post = $this->request->post();
 
-        $validator = $this->request->validate($post, [
-            'name'    => 'required|min:3|max:30',
-            'email'   => 'required|email|max:80',
-            'message' => 'required|min:10'
-        ]);
+        $validator = $this->request->validator()
+            ->setLocale($lang)
+            ->validate($post, [
+                'name'    => 'required|min:3|max:30',
+                'email'   => 'required|email|max:80',
+                'message' => 'required|min:10'
+            ]);
+
+
 
         if ($validator->fails()) {
             $this->session->setFlash('errors', $validator->errors());

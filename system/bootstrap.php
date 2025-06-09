@@ -17,7 +17,6 @@ use Uniengine\system\core\ {
     ExtensionLoader
 };
 
-
 $registry = Registry::getInstance();
 
 $config = require_once ROOT_DIR . '/app/config.php';

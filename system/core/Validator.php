@@ -13,6 +13,8 @@ class Validator
     protected array $errors = [];
     protected array $messages = [];
     protected array $attributes = [];
+    protected string $locale = 'en';
+
 
     public function validate(array $data, array $rules, array $messages = [], array $attributes = [])
     {
@@ -88,18 +90,29 @@ class Validator
 
     protected function defaultMessage(string $field, string $rule, array $params): string
     {
-        return match ($rule) {
-            'required'   => ':attribute sahəsi tələb olunur!',
-            'email'      => ':attribute düzgün e-poçt olmalıdır!',
-            'min'        => ':attribute minimum :min simvol olmalıdır!',
-            'max'        => ':attribute maksimum :max simvol ola bilər!',
-            'between'    => ':attribute :min ilə :max arasında olmalıdır!',
-            'confirmed'  => ':attribute təsdiqi uyğun gəlmir!',
-            'same'       => ':attribute ilə :other eyni olmalıdır!',
-            'regex'      => ':attribute formatı düzgün deyil!',
-            default      => ':attribute üçün doğrulama xətası!',
-        };
+        $messages = $this->loadMessages();
+
+        return $messages[$rule] ?? $messages['default'] ?? ':attribute üçün doğrulama xətası!';
     }
+
+    protected function loadMessages(): array
+    {
+        $path = ROOT_DIR . '/app/languages/' . $this->locale . '/validation.php';
+
+        if (file_exists($path)) {
+            $messages = include $path;
+
+            if (isset($messages['attributes']) && is_array($messages['attributes'])) {
+                $this->attributes = $messages['attributes'];
+                unset($messages['attributes']);
+            }
+
+            return $messages;
+        }
+
+        return [];
+    }
+
 
 
     public function fails(): bool
@@ -112,6 +125,14 @@ class Validator
     {
         return $this->errors;
     }
+
+
+    public function setLocale(string $locale): static
+    {
+        $this->locale = $locale;
+        return $this;
+    }
+
 
 
     protected function validateRequired($field, $value, $params): bool

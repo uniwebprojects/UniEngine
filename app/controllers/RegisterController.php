@@ -26,7 +26,7 @@ class RegisterController extends Controller
     {
     	$post = $this->request->post();
 
-    	$validate = $this->request->validate($post, [
+    	$validate = $this->request->validator()->setLocale('az')->validate($post, [
     		'username'    => 'required|between:3,50',
     		'email'       => 'required|email|between:10,80',
     		'password'    => 'required|min:8',
