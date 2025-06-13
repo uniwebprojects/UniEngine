@@ -21,18 +21,26 @@ class PathMiddleware implements Middleware
         $original = $request->server('REQUEST_URI');
         $path = $this->pathNormalizer($request);
 
-        $firstSegment = explode('/', trim($path, '/'))[0];
+        $excludedPaths = ['/admin', '/api'];
 
-        if (!$firstSegment || strlen($firstSegment) > 2) {
-            $path = '/' . app('default_lang') . $path;
+        foreach ($excludedPaths as $excluded) {
+            if (str_starts_with($original, $excluded)) {
+                return $next($request);
+            }
         }
 
-        if (!in_array($firstSegment, app('site_langs'))) {
-            return $this->response->errorPage();
+        $firstSegment = explode('/', trim($path, '/'))[0];
+
+        if (!$firstSegment || strlen($firstSegment) !== 2) {
+            $path = '/' . app('default_lang') . $path;
         }
 
         if ($original !== $path) {
             return $this->response->redirect($path, 308);
+        }
+
+        if (!in_array($firstSegment, app('site_langs'))) {
+            return $this->response->errorPage();
         }
 
         return $next($request);

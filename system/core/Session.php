@@ -6,7 +6,7 @@ namespace Uniengine\system\core;
 class Session
 {
     protected int $timeout = 1800;
-    protected bool $secure = true;
+    protected bool $secure = false;
     protected string $sameSite = 'Lax';
 
     private const FLASH_KEY = '_flash';

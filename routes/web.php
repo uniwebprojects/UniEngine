@@ -11,14 +11,35 @@ use Uniengine\app\middlewares\LoginMiddleware;
 use Uniengine\app\middlewares\PathMiddleware;
 use Uniengine\app\controllers\UserController;
 
+$route->registerGlobalMiddleware([
+    PathMiddleware::class
+]);
+
+
+$route->get('/{lang}', [HomeController::class, 'index'])->name('main');
+$route->get('/{lang}/register', [RegisterController::class, 'index'])->name('register.index');
+$route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.index');
+$route->get('/{lang}/contact', [ContactController::class, 'index'])->name('contact.index');
+
+$route->get('/{lang}/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])
+	->where('seocat', '[a-zA-Z0-9/\-]{5,}')
+	->where('newsid', '[0-9]+')
+	->where('seourl', '[a-zA-Z0-9\-]+')
+	->name('cat.id.news');
+
+$route->get('/{lang}/{seocat}', [CategoryController::class, 'index'])
+	->where('seocat', '[a-zA-Z0-9/\-]{5,}')
+	->name('cat');
+
 
 $route->prefix('api')->group(function($route) {
-
 	$route->prefix('users')->group(function($route) {
 		$route->get('/', [UserController::class, 'index']);
 		$route->post('/get', [UserController::class, 'get']);
 	});
 
+	$route->post('/register', [RegisterController::class, 'register'])->name('register.register');
+	$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
 });
 
 
@@ -34,27 +55,3 @@ $route->prefix(app('admin_path'))->group(function ($route) {
 		});
 	});
 }, [AuthMiddleware::class]);
-
-
-
-$route->prefix('{lang}')->group(function($route) {
-	$route->get('/', [HomeController::class, 'index'])->name('main');
-
-	$route->get('/register', [RegisterController::class, 'index'])->name('register.index');
-	$route->post('/register', [RegisterController::class, 'register'])->name('register.register');
-
-	$route->get('/about', [AboutController::class, 'index'])->name('about.index');
-
-	$route->get('/contact', [ContactController::class, 'index'])->name('contact.index');
-	$route->post('/contact', [ContactController::class, 'send'])->name('contact.send');
-
-	$route->get('/{seocat}/{newsid}/{seourl}', [CategoryController::class, 'index'])
-		->where('seocat', '[a-zA-Z0-9/\-]{5,}')
-		->where('newsid', '[0-9]+')
-		->where('seourl', '[a-zA-Z0-9\-]+')
-		->name('cat.id.news');
-
-	$route->get('/{seocat}', [CategoryController::class, 'index'])
-		->where('seocat', '[a-zA-Z0-9/\-]{5,}')
-		->name('cat');
-}, [PathMiddleware::class]);

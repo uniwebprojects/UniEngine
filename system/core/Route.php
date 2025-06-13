@@ -14,10 +14,10 @@ class Route
     protected string $lastMethod = '';
     protected array $middlewares = [];
     protected array $middlewareStack = [];
+    protected array $globalMiddlewares = [];
 
     protected array $regexPatterns = [
-        '{lang}' => '?(?:([a-z]{2}))?',
-        // '{lang}' => '([a-z]{2})',
+        '{lang}' => '([a-z]{2})',
         '{id}'   => '([0-9]+)',
         '{all}'  => '([^.]+)/?',
     ];
@@ -32,60 +32,74 @@ class Route
 
     public function resolve()
     {
-        $method = $this->request->getMethod();
-        $path = $this->request->getPath();
+        $request = $this->request;
 
-        $matched = $this->matchRoute($method, $path);
+        $core = function () use ($request) {
+            $method = $request->getMethod();
+            $path = $request->getPath();
+            $matched = $this->matchRoute($method, $path);
 
-        if ($matched) {
+            if ($matched) {
+                $middlewares = array_merge($this->globalMiddlewares, $matched['middlewares']);
+                $callback = $matched['callback'];
+                $params = $matched['params'];
 
-            $middlewares = array_merge($this->middlewares, $matched['middlewares']);
-            $callback = $matched['callback'];
-            $params = $matched['params'];
+                return $this->runMiddlewarePipeline($middlewares, function () use ($callback, $params) {
+                    if ($callback instanceof \Closure) {
+                        return call_user_func_array($callback, $params);
+                    }
 
-            $next = function () use ($callback, $params) {
-                if ($callback instanceof \Closure) {
-                    return call_user_func_array($callback, $params);
-                }
+                    if (is_array($callback) && is_string($callback[0])) {
+                        $controller = new $callback[0];
+                        $method = $callback[1];
+                        return call_user_func_array([$controller, $method], $params);
+                    }
 
-                if (is_array($callback) && is_string($callback[0])) {
-                    $controllerName = $callback[0];
-                    $methodName = $callback[1];
-
-                    $controllerNameShort = (new \ReflectionClass($controllerName))->getShortName();
-                    $eventName = "controller.{$controllerNameShort}.{$methodName}";
-
-                    Event::dispatch("$eventName.before", $params);
-
-                    $controller = new $controllerName();
-                    $result = call_user_func_array([$controller, $methodName], $params);
-
-                    Event::dispatch("$eventName.after", $params);
-
-                    return $result;
-                }
-
-                return $this->response->errorPage();
-            };
-
-            foreach (array_reverse($middlewares) as $middlewareClass) {
-                $instance = new $middlewareClass();
-                $next = function () use ($instance, $next) {
-                    return $instance->handle($this->request, $next);
-                };
+                    return $this->response->errorPage();
+                });
             }
 
-            return $next();
+
+            if ($this->fallback) {
+                $this->response->setStatusCode(404);
+                $this->response->setOutput(call_user_func($this->fallback));
+                return $this->response->output();
+            }
+
+            return $this->response->errorPage();
+        };
+
+        $next = $core;
+
+        foreach (array_reverse($this->globalMiddlewares ?? []) as $middlewareClass) {
+            $instance = new $middlewareClass();
+            $next = function () use ($instance, $next, $request) {
+                return $instance->handle($request, $next);
+            };
         }
 
-        if ($this->fallback) {
-            $this->response->setStatusCode(404);
-            $this->response->setOutput(call_user_func($this->fallback));
-            return $this->response->output();
-        }
-
-        return $this->response->errorPage();
+        return $next();
     }
+
+
+    protected function runMiddlewarePipeline(array $middlewares, callable $destination)
+    {
+        $request = $this->request;
+
+        $pipeline = array_reduce(
+            array_reverse($middlewares),
+            function ($next, $middlewareClass) use ($request) {
+                return function () use ($middlewareClass, $next, $request) {
+                    $middleware = new $middlewareClass();
+                    return $middleware->handle($request, $next);
+                };
+            },
+            $destination
+        );
+
+        return $pipeline();
+    }
+
 
 
     private function matchRoute($method, $path)
@@ -211,6 +225,12 @@ class Route
         }
 
         return $this;
+    }
+
+
+    public function registerGlobalMiddleware(array $middlewares)
+    {
+        $this->globalMiddlewares = array_merge($this->globalMiddlewares, $middlewares);
     }
 
 
