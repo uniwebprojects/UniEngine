@@ -15,7 +15,6 @@ $route->registerGlobalMiddleware([
     PathMiddleware::class
 ]);
 
-
 $route->get('/{lang}', [HomeController::class, 'index'])->name('main');
 $route->get('/{lang}/register', [RegisterController::class, 'index'])->name('register.index');
 $route->get('/{lang}/about', [AboutController::class, 'index'])->name('about.index');

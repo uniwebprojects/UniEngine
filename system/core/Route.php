@@ -20,6 +20,7 @@ class Route
         '{lang}' => '([a-z]{2})',
         '{id}'   => '([0-9]+)',
         '{all}'  => '([^.]+)/?',
+        '{str}' => '([a-z0-9-]+)',
     ];
 
 
@@ -40,7 +41,7 @@ class Route
             $matched = $this->matchRoute($method, $path);
 
             if ($matched) {
-                $middlewares = array_merge($this->globalMiddlewares, $matched['middlewares']);
+                $middlewares = $matched['middlewares'];
                 $callback = $matched['callback'];
                 $params = $matched['params'];
 
