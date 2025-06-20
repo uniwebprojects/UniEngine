@@ -7,5 +7,6 @@
 </head>
 <body>
 	admin home page
+	<a href="{{ route('admin.logout') }}">Logout</a>
 </body>
 </html>

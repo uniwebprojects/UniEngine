@@ -1,5 +1,7 @@
 <?php
 
+session_save_path(ROOT_DIR . '/storage/session');
+
 require ROOT_DIR . '/vendor/autoload.php';
 
 use Uniengine\system\core\ {

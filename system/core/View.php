@@ -2,10 +2,13 @@
 
 namespace Uniengine\system\core;
 
-use Twig\Loader\FilesystemLoader;
 use Twig\Environment;
 use Twig\TwigFunction;
+use Twig\Loader\FilesystemLoader;
 use Twig\Extension\DebugExtension;
+use Twig\Extra\String\StringExtension;
+use Twig\Extra\String\StringRuntime;
+use Twig\RuntimeLoader\FactoryRuntimeLoader;
 
 class View
 {
@@ -22,6 +25,11 @@ class View
         ]);
 
         self::$twig->addExtension(new DebugExtension());
+        self::$twig->addExtension(new StringExtension());
+
+        self::$twig->addRuntimeLoader(new FactoryRuntimeLoader([
+            StringRuntime::class => fn() => new StringRuntime(),
+        ]));
     }
 
     public static function addDirective(string $name, callable $callback, array $isSafe = []): void
