@@ -21,6 +21,6 @@ class LoginMiddleware implements Middleware
             return $this->registry->response->redirect('/' . trim(app('admin_path'), '/'));
         }
 
-        return $next();
+        return $next($request);
     }
 }

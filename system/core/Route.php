@@ -74,23 +74,21 @@ class Route
 
         foreach (array_reverse($this->globalMiddlewares ?? []) as $middlewareClass) {
             $instance = new $middlewareClass();
-            $next = function () use ($instance, $next, $request) {
+            $next = function ($request) use ($instance, $next) {
                 return $instance->handle($request, $next);
             };
         }
 
-        return $next();
+        return $next($request);
     }
 
 
     protected function runMiddlewarePipeline(array $middlewares, callable $destination)
     {
-        $request = $this->request;
-
         $pipeline = array_reduce(
             array_reverse($middlewares),
-            function ($next, $middlewareClass) use ($request) {
-                return function () use ($middlewareClass, $next, $request) {
+            function ($next, $middlewareClass) {
+                return function ($request) use ($middlewareClass, $next) {
                     $middleware = new $middlewareClass();
                     return $middleware->handle($request, $next);
                 };
@@ -98,9 +96,8 @@ class Route
             $destination
         );
 
-        return $pipeline();
+        return $pipeline($this->request);
     }
-
 
 
     private function matchRoute($method, $path)

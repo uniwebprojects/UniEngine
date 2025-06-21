@@ -21,6 +21,6 @@ class AuthMiddleware implements Middleware
             return $this->registry->response->redirect('/' . trim(app('admin_path'), '/') . '/login');
         }
 
-        return $next();
+        return $next($request);
     }
 }

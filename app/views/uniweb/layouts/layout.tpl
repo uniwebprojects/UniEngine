@@ -44,7 +44,8 @@
         </div>
     </nav>
 
-    {% block main %}{% endblock %}
+    {% block main %}
+    {% endblock %}
 
     <!-- Footer -->
     <footer class="bg-light py-4 mt-5">

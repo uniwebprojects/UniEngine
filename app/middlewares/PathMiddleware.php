@@ -25,12 +25,14 @@ class PathMiddleware implements Middleware
 
         foreach ($excludedPaths as $excluded) {
             if (str_starts_with($original, $excluded)) {
+                if ($original !== $path) {
+                    return $this->response->redirect($path, 308);
+                }
                 return $next($request);
             }
         }
 
         $firstSegment = explode('/', trim($path, '/'))[0];
-
         if (!$firstSegment || strlen($firstSegment) !== 2) {
             $path = '/' . app('default_lang') . $path;
         }
