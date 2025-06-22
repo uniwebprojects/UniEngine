@@ -2,11 +2,11 @@
 
 namespace Uniengine\app\middlewares;
 
-use Uniengine\system\core\Middleware;
+use Uniengine\system\core\Contracts\MiddlewareInterface;
 use Uniengine\system\core\Request;
 use Uniengine\system\core\Registry;
 
-class AuthMiddleware implements Middleware
+class AuthMiddleware implements MiddlewareInterface
 {
     protected Registry $registry;
 

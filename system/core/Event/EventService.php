@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\system\core;
+namespace Uniengine\system\core\Event;
 
 class EventService
 {
@@ -18,13 +18,22 @@ class EventService
         $this->reset();
         $results = [];
 
-        foreach (["before:$event", $event, "after:$event"] as $stage) {
-            foreach ($this->listeners[$stage] ?? [] as $listener) {
+        if (str_starts_with($event, 'auto:')) {
+            $event = str_replace('auto:', '', $event);
+            foreach (["before:$event", $event, "after:$event"] as $stage) {
+                foreach ($this->listeners[$stage] ?? [] as $listener) {
+                    if ($this->isPropagationStopped()) {
+                        return $results;
+                    }
+                    $results[$stage][] = ($listener['callback'])(...$payload);
+                }
+            }
+        } else {
+            foreach ($this->listeners[$event] ?? [] as $listener) {
                 if ($this->isPropagationStopped()) {
                     return $results;
                 }
-
-                $results[] = ($listener['callback'])(...$payload);
+                $results[$event][] = ($listener['callback'])(...$payload);
             }
         }
 

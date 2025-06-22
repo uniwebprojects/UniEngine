@@ -32,7 +32,7 @@
           width: 100%;
           padding: 10px 12px;
           border: 1px solid #ccc;
-          border-radius: 6px;
+          border-radius: 0;
           font-size: 14px;
           transition: border-color 0.3s;
       }
@@ -56,6 +56,7 @@
 
       .btn:hover {
           background: #0056b3;
+          color: white;
       }
 
       .error {
@@ -66,7 +67,20 @@
       }
 
       .alert {
-        border-radius: 0 0 5px 5px;
+        border-radius: 0;
+      }
+
+      .form-group .alert::before {
+        content: '';
+        position: absolute;
+        transform: translate(-50%, -50%);
+        top: -5px;
+        left: 26px;
+        width: 0; 
+        height: 0; 
+        border-left: 10px solid transparent;
+        border-right: 10px solid transparent;
+        border-bottom: 10px solid rgb(220,53,69);
       }
   </style>
 
@@ -81,10 +95,14 @@
 
           {% set errors = session('errors') %}
 
+          {% if errors.extension_error is defined %}
+            <div class="alert bg-danger text-light">{{ errors.extension_error }}</div>
+          {% endif %}
+
           <form method="post" action="{{ route('register.register') }}">
               <div class="form-group">
                   <label for="username">Kullanıcı Adı</label>
-                  <input type="text" name="username" id="username">
+                  <input type="text" name="username" id="username" autocomplete="on">
                   {% if errors.username is defined and errors.username[0] is defined %}
                     <div class="alert bg-danger text-light">{{ errors.username[0] }}</div>
                   {% endif %}
@@ -92,7 +110,7 @@
 
               <div class="form-group">
                   <label for="email">E-posta</label>
-                  <input type="email" name="email" id="email">
+                  <input type="email" name="email" id="email" autocomplete="on">
                   {% if errors.email is defined and errors.email[0] is defined %}
                     <div class="alert bg-danger text-light">{{ errors.email[0] }}</div>
                   {% endif %}
@@ -100,7 +118,7 @@
 
               <div class="form-group">
                   <label for="password">Şifre</label>
-                  <input type="password" name="password" id="password">
+                  <input type="password" name="password" id="password" autocomplete="on">
                   {% if errors.password is defined and errors.password[0] is defined %}
                     <div class="alert bg-danger text-light">{{ errors.password[0] }}</div>
                   {% endif %}
@@ -108,7 +126,7 @@
 
               <div class="form-group">
                   <label for="password2">Şifre Tekrar</label>
-                  <input type="password" name="password2" id="password2">
+                  <input type="password" name="password2" id="password2" autocomplete="on">
                   {% if errors.password2 is defined and errors.password2[0] is defined %}
                     <div class="alert bg-danger text-light">{{ errors.password2[0] }}</div>
                   {% endif %}
@@ -119,4 +137,20 @@
       </div>
     </div>
   </div>
+
+  <script>
+    document.addEventListener('input', function (e) {
+      if (!e.target.matches('.form-group input')) return;
+
+      const group = e.target.closest('.form-group');
+      const alertBox = group?.querySelector('.alert');
+
+      if (!alertBox) return;
+
+      alertBox.style.display = e.target.value.trim() !== '' ? 'none' : 'block';
+    });
+  </script>
+
+
+
 {% endblock %}

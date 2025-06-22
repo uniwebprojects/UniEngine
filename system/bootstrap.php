@@ -12,11 +12,11 @@ use Uniengine\system\core\ {
     Response,
     Route,
     View,
-    Session,
     Language,
-    Event,
-    EventService,
-    ExtensionLoader
+    Session\Session,
+    Event\Event,
+    Event\EventService,
+    Event\ExtensionLoader
 };
 
 $registry = Registry::getInstance();

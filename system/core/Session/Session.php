@@ -1,6 +1,6 @@
 <?php
 
-namespace Uniengine\system\core;
+namespace Uniengine\system\core\Session;
 
 
 class Session

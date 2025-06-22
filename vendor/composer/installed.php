@@ -3,7 +3,7 @@
         'name' => 'uniwebdigital/uniengine',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '970353131317d04ac8aa536bf64f24e81fdd7c40',
+        'reference' => '2ef752105fa2802bfeb6a9281881bac538163917',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -94,7 +94,7 @@
         'uniwebdigital/uniengine' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => '970353131317d04ac8aa536bf64f24e81fdd7c40',
+            'reference' => '2ef752105fa2802bfeb6a9281881bac538163917',
             'type' => 'library',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
