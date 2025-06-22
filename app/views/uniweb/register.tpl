@@ -139,17 +139,29 @@
   </div>
 
   <script>
-    document.addEventListener('input', function (e) {
-      if (!e.target.matches('.form-group input')) return;
-
-      const group = e.target.closest('.form-group');
+    document.querySelectorAll('.form-group input').forEach(input => {
+      const group = input.closest('.form-group');
       const alertBox = group?.querySelector('.alert');
 
-      if (!alertBox) return;
+      const toggleAlert = () => {
+        if (!alertBox) return;
+        if (input.value.trim() !== '') {
+          alertBox.style.display = 'none';
+        } else {
+          alertBox.style.display = 'block';
+        }
+      };
 
-      alertBox.style.display = e.target.value.trim() !== '' ? 'none' : 'block';
+      input.addEventListener('focus', toggleAlert);
+      input.addEventListener('input', toggleAlert);
+      input.addEventListener('blur', toggleAlert);
+
+      toggleAlert();
     });
   </script>
+
+
+
 
 
 
