@@ -24,7 +24,7 @@ class PathMiddleware implements MiddlewareInterface
         $excludedPaths = ['/admin', '/api'];
 
         foreach ($excludedPaths as $excluded) {
-            if (str_starts_with($original, $excluded)) {
+            if (str_starts_with(strtolower($original), $excluded)) {
                 if ($original !== $path) {
                     return $this->response->redirect($path, 308);
                 }
@@ -50,7 +50,7 @@ class PathMiddleware implements MiddlewareInterface
 
     public function pathNormalizer(Request $request)
     {
-        $path = $request->getPath();
+        $path = strtolower($request->getPath());
         $query = $request->query();
 
         if (!empty($query)) {
