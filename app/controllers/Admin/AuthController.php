@@ -22,7 +22,8 @@ class AuthController extends Controller
             $this->session->set('admin', 'admin');
             return $this->response->redirect(app('admin_path') . '/');
         }
-
+        
+        $this->session->setFlash('old_input', $this->request->post());
         $this->session->setFlash('error', 'Wrong username or password!');
         return $this->response->back();
     }

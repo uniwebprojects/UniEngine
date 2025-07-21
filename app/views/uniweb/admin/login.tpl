@@ -37,7 +37,7 @@
 
       <div class="mb-3">
         <label for="username" class="form-label">Kullanıcı Adı</label>
-        <input type="text" class="form-control" name="username">
+        <input type="text" class="form-control" name="username" value="{{ old('username') }}">
       </div>
 
       <div class="mb-3">
